@@ -1,43 +1,80 @@
-# Astro Starter Kit: Minimal
+# Cold War Archives
 
-```sh
-pnpm create astro@latest -- --template minimal
+A minimal, text-focused web application with a vintage espionage aesthetic. Built with Astro and designed to evoke the atmosphere of Cold War-era intelligence documents.
+
+## Screenshots
+
+### Light Theme
+![Home - Light Theme](docs/screenshots/home-light.png)
+
+![Dossier - Light Theme](docs/screenshots/dossier-light.png)
+
+### Dark Theme
+![Home - Dark Theme](docs/screenshots/home-dark.png)
+
+![Dossier - Dark Theme](docs/screenshots/dossier-dark.png)
+
+## Features
+
+- **Minimal Design** - Text-focused, inspired by [antirez.com](https://antirez.com)
+- **Vintage Typewriter Aesthetic** - Special Elite and Courier Prime fonts
+- **Light/Dark Theme** - Toggle between aged paper and terminal themes
+- **Typewriter Animation** - Text reveals character by character
+- **Redacted Text** - Interactive censored content
+- **Classification Stamps** - CSS-only status indicators
+
+## Tech Stack
+
+- [Astro](https://astro.build) - Static site generator
+- [Tailwind CSS](https://tailwindcss.com) - Utility-first CSS
+- TypeScript
+- Google Fonts (Special Elite, Courier Prime)
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── Decoration.astro    # Redacted text, notes, separators
+│   ├── Document.astro      # Container with subtle styling
+│   ├── DossierCard.astro   # List item for dossiers
+│   ├── InputLine.astro     # Form input fields
+│   ├── Navbar.astro        # Simple text navigation
+│   ├── Stamp.astro         # Classification stamps
+│   └── TypewriterText.astro # Animated text reveal
+├── data/
+│   └── dossiers.ts         # Dossier content
+├── layouts/
+│   └── DeskLayout.astro    # Main layout with theme toggle
+├── pages/
+│   ├── index.astro         # Home page
+│   ├── about.astro         # Personnel roster
+│   ├── report.astro        # Submit intel form
+│   └── archives/
+│       ├── index.astro     # Archives list
+│       └── [slug].astro    # Dossier detail
+└── styles/
+    └── global.css          # Design tokens & theme system
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Commands
 
-## 🚀 Project Structure
+| Command | Action |
+| :------ | :----- |
+| `pnpm install` | Install dependencies |
+| `pnpm dev` | Start dev server at `localhost:4322` |
+| `pnpm build` | Build for production |
+| `pnpm preview` | Preview production build |
 
-Inside of your Astro project, you'll see the following folders and files:
+## Design Philosophy
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+The design is intentionally minimal and text-focused, avoiding visual clutter while maintaining an authentic Cold War document aesthetic through:
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+- Monospace typography with subtle imperfections
+- Muted color palette (aged paper / dark terminal)
+- Sparse use of accent colors (dark red for classifications)
+- No images or heavy graphics - pure typography
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+---
 
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+*CLASSIFIED SYSTEM // TERMINAL 42*
