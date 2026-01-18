@@ -1,84 +1,32 @@
 ---
 import DeskLayout from '../layouts/DeskLayout.astro';
-import Document from '../components/Document.astro';
-import InputLine from '../components/InputLine.astro';
-import Stamp from '../components/Stamp.astro';
-import Decoration from '../components/Decoration.astro';
 ---
 
-<DeskLayout title="SUBMIT INTEL // Field Report">
-  
-  <div class="relative w-full min-h-screen">
-    
-    <!-- Back link -->
-    <a href="/" class="absolute top-4 left-4 z-50">
-      <div class="bg-yellow-50 px-3 py-1 font-handwriting text-sm shadow-md transform rotate-[-5deg] hover:rotate-0 transition-transform">
-        ← back to desk
-      </div>
-    </a>
+<DeskLayout title="Submit Intel">
+  <header style="margin-bottom: 2rem;">
+    <a href="/" style="font-size: 12px;">← back</a>
+  </header>
 
-    <!-- Main report form document - slightly off-center -->
-    <div class="absolute top-[8%] left-[52%] transform -translate-x-1/2 rotate-[-2deg] w-[90%] max-w-[550px]">
-      <Document type="fresh" width="w-full">
-        <div class="font-typewriter">
-          <div class="text-center mb-6">
-            <p class="text-xs text-ink-black-weak">FORM 27-B/6</p>
-            <h1 class="text-xl font-bold mt-2">FIELD REPORT</h1>
-            <p class="text-xs mt-1">Submit intelligence to Central Command</p>
-          </div>
+  <h1 style="color: var(--fg-bright); font-size: 1rem; margin-bottom: 2rem;">Submit Field Report</h1>
 
-          <form class="space-y-6">
-            <InputLine label="AGENT CODENAME" placeholder="Enter your assigned codename" />
-            <InputLine label="STATION" placeholder="Operating location" />
-            <InputLine label="DATE OF OBSERVATION" placeholder="YYYY.MM.DD" />
-            
-            <div>
-              <label class="block text-xs text-ink-black-weak mb-2 uppercase tracking-wider">REPORT DETAILS</label>
-              <textarea 
-                class="w-full bg-transparent border-b-2 border-dotted border-ink-black-weak/50 focus:border-ink-black-faded p-2 font-typewriter text-sm resize-none outline-none"
-                rows="6"
-                placeholder="Provide detailed account of observations..."
-              ></textarea>
-            </div>
-
-            <div>
-              <label class="block text-xs text-ink-black-weak mb-2 uppercase tracking-wider">CLASSIFICATION LEVEL</label>
-              <div class="flex gap-4 font-typewriter text-sm">
-                <label class="flex items-center gap-2 cursor-pointer">
-                  <input type="radio" name="classification" value="routine" class="accent-ink-black" />
-                  ROUTINE
-                </label>
-                <label class="flex items-center gap-2 cursor-pointer">
-                  <input type="radio" name="classification" value="priority" class="accent-ink-black" />
-                  PRIORITY
-                </label>
-                <label class="flex items-center gap-2 cursor-pointer">
-                  <input type="radio" name="classification" value="urgent" class="accent-ink-black" />
-                  <span class="text-ink-red">URGENT</span>
-                </label>
-              </div>
-            </div>
-
-            <button 
-              type="submit" 
-              class="w-full mt-6 py-3 bg-zinc-800 text-white font-typewriter uppercase tracking-widest text-sm hover:bg-zinc-700 transition-colors"
-            >
-              TRANSMIT REPORT
-            </button>
-          </form>
-        </div>
-      </Document>
-      <Decoration variant="clip" class="absolute -top-6 right-8" rotation="15deg" />
+  <form style="max-width: 400px;">
+    <div style="margin-bottom: 1.5rem;">
+      <label style="display: block; color: var(--fg-dim); font-size: 11px; margin-bottom: 0.3rem;">CODENAME</label>
+      <input type="text" style="width: 100%; background: transparent; border: none; border-bottom: 1px solid #444; color: var(--fg-bright); padding: 0.3rem 0; font-family: inherit; font-size: 14px;" />
     </div>
 
-    <!-- Instructions note -->
-    <div class="absolute bottom-[15%] left-[5%] transform rotate-[-4deg] max-w-[200px]">
-      <div class="bg-yellow-100 p-3 shadow-lg font-handwriting text-sm leading-snug">
-        All reports subject to review.<br/>
-        Use only approved codenames.
-      </div>
-      <Decoration variant="tape" class="absolute -top-2 left-1/2 -translate-x-1/2" rotation="-5deg" />
+    <div style="margin-bottom: 1.5rem;">
+      <label style="display: block; color: var(--fg-dim); font-size: 11px; margin-bottom: 0.3rem;">STATION</label>
+      <input type="text" style="width: 100%; background: transparent; border: none; border-bottom: 1px solid #444; color: var(--fg-bright); padding: 0.3rem 0; font-family: inherit; font-size: 14px;" />
     </div>
 
-  </div>
+    <div style="margin-bottom: 1.5rem;">
+      <label style="display: block; color: var(--fg-dim); font-size: 11px; margin-bottom: 0.3rem;">REPORT</label>
+      <textarea rows="6" style="width: 100%; background: transparent; border: 1px solid #333; color: var(--fg-bright); padding: 0.5rem; font-family: inherit; font-size: 14px; resize: none;"></textarea>
+    </div>
+
+    <button type="submit" style="background: #222; color: var(--fg-bright); border: 1px solid #444; padding: 0.5rem 1rem; font-family: inherit; font-size: 12px; cursor: pointer;">
+      TRANSMIT
+    </button>
+  </form>
 </DeskLayout>

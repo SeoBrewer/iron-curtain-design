@@ -1,9 +1,5 @@
 ---
 import DeskLayout from '../../layouts/DeskLayout.astro';
-import Document from '../../components/Document.astro';
-import TypewriterText from '../../components/TypewriterText.astro';
-import Stamp from '../../components/Stamp.astro';
-import Decoration from '../../components/Decoration.astro';
 import { dossiers } from '../../data/dossiers';
 
 export function getStaticPaths() {
@@ -16,70 +12,26 @@ export function getStaticPaths() {
 const { dossier } = Astro.props;
 ---
 
-<DeskLayout title={`${dossier.title} // DOSSIER`}>
-  
-  <div class="relative w-full min-h-screen">
+<DeskLayout title={dossier.title}>
+  <header style="margin-bottom: 2rem;">
+    <a href="/" style="font-size: 12px;">← back</a>
+  </header>
+
+  <article>
+    <div style="color: var(--fg-dim); font-size: 11px; letter-spacing: 0.1em; margin-bottom: 0.5rem;">
+      DOC: {dossier.slug.toUpperCase()} // {dossier.date}
+    </div>
     
-    <!-- Back link -->
-    <a href="/archives" class="absolute top-4 left-4 z-50">
-      <div class="bg-yellow-50 px-3 py-1 font-handwriting text-sm shadow-md transform rotate-[-5deg] hover:rotate-0 transition-transform">
-        ← back to files
-      </div>
-    </a>
+    <h1 style="color: var(--fg-bright); font-size: 1.2rem; margin-bottom: 1.5rem; line-height: 1.4;">
+      {dossier.title}
+    </h1>
 
-    <!-- Main dossier document - prominent center -->
-    <div class="absolute top-[8%] left-1/2 transform -translate-x-1/2 rotate-[1deg] w-[95%] max-w-[700px]">
-      <Document type={dossier.bgType as any} width="w-full">
-        <div class="font-typewriter">
-          
-          <!-- Header -->
-          <div class="flex justify-between items-start mb-6 border-b border-ink-black-weak/30 pb-4">
-            <div>
-              <p class="text-xs text-ink-black-weak">CENTRAL INTELLIGENCE ARCHIVE</p>
-              <p class="text-xs text-ink-black-weak">DOC NO: {dossier.slug.toUpperCase()}</p>
-            </div>
-            <div class="text-right">
-              <p class="text-xs">DATE: {dossier.date}</p>
-              <p class="text-xs text-ink-red font-bold">STATUS: {dossier.status}</p>
-            </div>
-          </div>
-
-          <!-- Title -->
-          <h1 class="text-2xl font-bold mb-4 leading-tight">{dossier.title}</h1>
-          
-          <!-- Content with typewriter effect -->
-          <div class="whitespace-pre-line text-sm leading-relaxed text-ink-black-faded">
-            <TypewriterText text={dossier.content} speed={15} />
-          </div>
-
-          <!-- Footer -->
-          <div class="mt-8 pt-4 border-t border-ink-black-weak/30 flex justify-between items-end">
-            <div>
-              <p class="text-xs text-ink-black-weak">CLASSIFICATION: LEVEL 5</p>
-              <p class="text-xs text-ink-black-weak">DISTRIBUTION: NEED-TO-KNOW</p>
-            </div>
-            <div class="font-handwriting text-lg text-ink-black-faded transform rotate-[-3deg]">
-              Verified ✓
-            </div>
-          </div>
-        </div>
-        
-        <Stamp variant="classified" class="absolute top-6 right-6" rotation="-12deg" />
-        <Stamp variant="confidential" class="absolute bottom-8 left-8" rotation="5deg" />
-      </Document>
-      
-      <Decoration variant="tape" class="absolute -top-4 left-1/2 -translate-x-1/2" rotation="-3deg" />
-      <Decoration variant="clip" class="absolute -top-6 left-10" rotation="-15deg" />
+    <div style="color: var(--fg); white-space: pre-line; line-height: 1.8;">
+      {dossier.content}
     </div>
 
-    <!-- Side note -->
-    <div class="absolute bottom-[10%] right-[3%] transform rotate-[8deg] max-w-[180px] hidden md:block">
-      <div class="bg-yellow-100 p-3 shadow-lg font-handwriting text-sm leading-snug">
-        Cross-reference with surveillance logs.
-      </div>
+    <div style="margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #333; color: var(--fg-dim); font-size: 11px;">
+      STATUS: <span style="color: var(--accent);">{dossier.status}</span>
     </div>
-
-    <Decoration variant="coffee" class="absolute bottom-[20%] left-[8%]" />
-
-  </div>
+  </article>
 </DeskLayout>

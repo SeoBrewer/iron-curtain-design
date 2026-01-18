@@ -1,167 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap');
+
 @import "tailwindcss";
 
-/* Font Imports */
-@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&family=Permanent+Marker&family=Caveat:wght@400;700&family=Rock+Salt&family=Share+Tech+Mono&display=swap');
-
-@theme {
-  --font-typewriter: "Courier Prime", monospace;
-  --font-typewriter-rough: "Special Elite", monospace;
-  --font-handwriting: "Caveat", cursive;
-  --font-stamp: "Permanent Marker", cursive;
-  --font-telex: "Share Tech Mono", monospace;
-
-  --color-paper-fresh: #faf6eb;
-  --color-paper-aged: #f4edd8;
-  --color-paper-old: #e8dcc8;
-  --color-paper-yellow: #f5f0c4;
-  --color-paper-pink: #f5dde0;
-  --color-paper-blue: #dde5f0;
-  --color-paper-manila: #c9a962;
-  --color-paper-cardstock: #f0e6d3;
-
-  --color-ink-black-fresh: #1a1816;
-  --color-ink-black-faded: #3d3a36;
-  --color-ink-black-weak: #5c5954;
-  --color-ink-red: #8b2942;
-  --color-ink-blue: #1e3a5f;
-
-  --color-stamp-red: #c41e3a;
-  --color-stamp-red-faded: #d4747f;
-  --color-stamp-blue: #2b4b7c;
-  --color-stamp-blue-faded: #7a9cc4;
-  --color-stamp-purple: #5c4b8a;
-  --color-stamp-black: #1a1816;
-
-  --color-pen-blue: #1a3a6e;
-  --color-pen-black: #1a1816;
-  --color-pen-red: #9b1c31;
+/* Theme system */
+:root {
+  /* Light theme (aged paper) */
+  --bg: #f4efe4;
+  --bg-subtle: #e8e2d4;
+  --fg: #2a2420;
+  --fg-dim: #6b645a;
+  --fg-bright: #1a1614;
+  --accent: #8b0000;
+  --link: #4a6741;
+  --border: #c4baa8;
 }
 
-:root {
-  /* Effects */
-  --effect-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.1'/%3E%3C/svg%3E");
+[data-theme="dark"] {
+  --bg: #0d0c0a;
+  --bg-subtle: #1a1816;
+  --fg: #c4baa0;
+  --fg-dim: #7a7264;
+  --fg-bright: #e4dcc8;
+  --accent: #a04040;
+  --link: #7a9a70;
+  --border: #3a3632;
 }
 
 body {
-  background-color: #2a2826; /* Desk/Dark background */
-  font-family: var(--font-typewriter);
-  color: var(--color-ink-black-fresh);
-  -webkit-font-smoothing: none; /* Crisp pixelated look for retro feel */
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 15px;
+  line-height: 1.75;
+  transition: background 0.3s, color 0.3s;
 }
 
-/* Utility to make things look like paper */
-@utility paper-shadow {
-  box-shadow:
-    1px 1px 2px rgba(0, 0, 0, 0.3), /* Contact shadow */
-    4px 4px 12px rgba(0, 0, 0, 0.2), /* Ambient occlusion */
-    12px 12px 24px rgba(0, 0, 0, 0.1); /* Cast shadow */
+/* Typewriter text styling */
+.typewriter {
+  font-family: 'Special Elite', cursive;
+  letter-spacing: 0.02em;
 }
 
-/* 
-  Replaced @utility with standard class for pseudo-element support
-*/
-.shadow-lifted {
-  position: relative;
+/* Subtle ink imperfection effect */
+.ink-text {
+  text-shadow: 
+    0.3px 0 0 rgba(0,0,0,0.1),
+    -0.3px 0 0 rgba(0,0,0,0.05);
 }
 
-.shadow-lifted::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  bottom: 12px;
-  left: 10px;
-  width: 90%;
-  height: 50%;
-  background: black;
-  filter: blur(15px);
-  opacity: 0.4;
+a {
+  color: var(--link);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+a:hover {
+  border-bottom-color: var(--link);
+}
+
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+/* Headers with typewriter style */
+h1, h2, h3 {
+  font-family: 'Special Elite', cursive;
+  letter-spacing: 0.03em;
+}
+
+/* Horizontal rules like paper creases */
+hr {
+  border: none;
+  border-top: 1px dashed var(--border);
+  margin: 2rem 0;
+}
+
+/* Form inputs */
+input, textarea {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  color: var(--fg-bright);
+  padding: 0.4rem 0;
+  font-family: inherit;
+  font-size: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+input:focus, textarea:focus {
+  border-bottom-color: var(--fg);
+}
+
+textarea {
+  border: 1px solid var(--border);
+  padding: 0.5rem;
+  resize: none;
+}
+
+button {
+  background: var(--bg-subtle);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  padding: 0.5rem 1.2rem;
+  font-family: 'Special Elite', cursive;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+button:hover {
+  background: var(--border);
+}
+
+/* Redacted text effect */
+.redacted {
+  background: var(--fg);
+  color: var(--fg);
+  padding: 0 0.3em;
+  user-select: none;
+}
+
+/* Classification stamps - subtle */
+.stamp {
+  display: inline-block;
+  font-family: 'Special Elite', cursive;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  padding: 0.1em 0.5em;
+  font-size: 11px;
+  letter-spacing: 0.1em;
   transform: rotate(-2deg);
+  opacity: 0.8;
 }
 
-@utility vignette {
-  background: radial-gradient(circle at 30% 30%, transparent 40%, rgba(0, 0, 0, 0.6) 100%);
-  pointer-events: none;
+/* Theme toggle */
+.theme-toggle {
+  background: none;
+  border: none;
+  color: var(--fg-dim);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 0.2rem 0.5rem;
 }
-
-/*
-  Hyper-realistic Text Rendering
-  Using SVG filter for uneven ink spread
-*/
-.text-ink-real {
-  filter: url(#ink-spread);
-  color: color-mix(in srgb, var(--color-ink-black-fresh) 85%, transparent);
-}
-
-.text-ink-bleed {
-  text-shadow: 0 0 1px rgba(0,0,0,0.1);
-  filter: blur(0.2px) contrast(1.2);
-}
-
-/* Typing Animation */
-@keyframes typing {
-  from { width: 0 }
-  to { width: 100% }
-}
-
-@keyframes blink-caret {
-  from, to { border-color: transparent }
-  50% { border-color: orange }
-}
-
-.animate-typing {
-  overflow: hidden;
-  border-right: .15em solid orange;
-  white-space: nowrap;
-  animation:
-    typing 3.5s steps(40, end),
-    blink-caret .75s step-end infinite;
-  max-width: fit-content;
-}
-
-@utility perspective-container {
-  perspective: 1200px;
-  perspective-origin: 50% 20%; /* Camera slightly above */
-}
-
-@utility transform-style-3d {
-  transform-style: preserve-3d;
-}
-
-/* Jagged Paper Edges using Clip Path */
-@utility jagged-edge-1 {
-  clip-path: polygon(
-    0% 0%, 100% 1%, 99% 100%, 1% 99%
-  );
-}
-
-@utility jagged-edge-2 {
-  clip-path: polygon(
-    1% 1%, 99% 0%, 100% 98%, 0% 100%
-  );
-}
-
-@utility jagged-edge-3 {
-  clip-path: polygon(
-    0% 2%, 98% 0%, 100% 99%, 2% 100%
-  );
-}
-
-/* Chromatic Aberration Animation */
-@keyframes chromatic-pulse {
-  0% { text-shadow: 1px 0 0 rgba(255,0,0,0.5), -1px 0 0 rgba(0,0,255,0.5); }
-  50% { text-shadow: 2px 0 0 rgba(255,0,0,0.5), -2px 0 0 rgba(0,0,255,0.5); }
-  100% { text-shadow: 1px 0 0 rgba(255,0,0,0.5), -1px 0 0 rgba(0,0,255,0.5); }
-}
-
-@utility chromatic-aberration {
-  animation: chromatic-pulse 4s infinite linear;
-}
-
-/* Lens Distortion/Vignette Upgrade */
-@utility lens-overlay {
-  background: 
-    radial-gradient(circle at center, transparent 50%, rgba(0,0,0,0.4) 100%),
-    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.05) 3px); /* Scanlines */
-  mix-blend-mode: multiply;
-  pointer-events: none;
+.theme-toggle:hover {
+  color: var(--fg);
 }

@@ -1,79 +1,39 @@
 ---
 import DeskLayout from '../layouts/DeskLayout.astro';
-import Document from '../components/Document.astro';
-import Stamp from '../components/Stamp.astro';
-import Decoration from '../components/Decoration.astro';
-import { Image } from 'astro:assets';
-import manilaFolder from '../assets/manila-folder.png';
+import { dossiers } from '../data/dossiers';
 ---
 
-<DeskLayout title="CLASSIFIED // Cold War Archives">
-  
-  <!-- THE SCENE: A messy desk with scattered documents -->
-  <div class="relative w-full min-h-screen">
-    
-    <!-- MANILA FOLDER as main navigation element - positioned center-ish -->
-    <a href="/archives" class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] max-w-[90vw] hover:scale-[1.02] transition-transform duration-500 cursor-pointer group">
-      <img src={manilaFolder.src} alt="Case Files" class="w-full drop-shadow-2xl" />
-      <!-- Label on folder -->
-      <div class="absolute top-[45%] left-[30%] transform -rotate-2">
-        <span class="font-handwriting text-2xl text-ink-black-faded">CASE FILES</span>
-      </div>
-    </a>
+<DeskLayout title="TERMINAL 42">
+  <header style="margin-bottom: 3rem; border-bottom: 1px solid #333; padding-bottom: 1rem;">
+    <div style="color: var(--fg-dim); font-size: 11px; letter-spacing: 0.1em;">CLASSIFIED SYSTEM // TERMINAL 42</div>
+    <h1 style="color: var(--fg-bright); font-size: 1rem; margin: 0.5rem 0;">Cold War Archives</h1>
+  </header>
 
-    <!-- Scattered document 1: TOP LEFT - rotated -->
-    <div class="absolute top-[5%] left-[5%] w-[300px] transform rotate-[-8deg] hover:rotate-[-5deg] hover:scale-105 transition-all duration-300">
-      <Document type="aged" width="w-full">
-        <div class="font-typewriter text-sm">
-          <p class="text-xs text-ink-black-weak mb-2">REF: 7734-A</p>
-          <p class="font-bold mb-2">SURVEILLANCE NOTICE</p>
-          <p class="text-xs leading-relaxed">
-            Subject last seen at checkpoint.<br/>
-            Maintain observation protocol.
-          </p>
-        </div>
-        <Stamp variant="classified" class="absolute -bottom-2 -right-2 transform rotate-12" />
-      </Document>
-    </div>
+  <nav style="margin-bottom: 2rem;">
+    <a href="/">files</a> · 
+    <a href="/about">personnel</a> · 
+    <a href="/report">submit</a>
+  </nav>
 
-    <!-- Scattered document 2: BOTTOM RIGHT - overlapping edge -->
-    <div class="absolute bottom-[10%] right-[3%] w-[280px] transform rotate-[5deg] hover:rotate-[2deg] transition-all duration-300">
-      <Document type="manila" width="w-full">
-        <div class="font-typewriter text-sm">
-          <p class="text-xs text-ink-black-weak mb-2">INTERCEPT LOG</p>
-          <p class="text-xs leading-relaxed">
-            Frequency: 14.2MHz<br/>
-            Time: 0347 hours<br/>
-            Status: <span class="text-ink-red">ACTIVE</span>
-          </p>
-        </div>
-      </Document>
-      <Decoration variant="clip" class="absolute -top-8 right-4" rotation="-15deg" />
-    </div>
+  <main>
+    <p style="color: var(--fg-dim); margin-bottom: 2rem;">
+      Access granted. Displaying {dossiers.length} declassified documents.
+    </p>
 
-    <!-- Scattered document 3: TOP RIGHT corner, partially visible -->
-    <div class="absolute top-[2%] right-[10%] w-[250px] transform rotate-[12deg]">
-      <Document type="fresh" width="w-full">
-        <div class="font-typewriter text-xs">
-          <p class="font-bold text-ink-red mb-1">URGENT</p>
-          <p class="leading-relaxed">
-            Contact lost with Berlin station.<br/>
-            Await further instructions.
-          </p>
-        </div>
-      </Document>
-    </div>
+    <ul style="list-style: none; padding: 0; margin: 0;">
+      {dossiers.map((dossier) => (
+        <li style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #222;">
+          <a href={`/archives/${dossier.slug}`} style="display: block;">
+            <span style="color: var(--fg-bright);">{dossier.title}</span>
+            <span style="color: var(--fg-dim); font-size: 12px; margin-left: 0.5rem;">{dossier.date}</span>
+          </a>
+          <p style="color: var(--fg-dim); font-size: 13px; margin: 0.3rem 0 0 0;">{dossier.summary}</p>
+        </li>
+      ))}
+    </ul>
+  </main>
 
-    <!-- Coffee stain on desk -->
-    <Decoration variant="coffee" class="absolute bottom-[30%] left-[15%]" />
-
-    <!-- Instruction note - bottom left -->
-    <div class="absolute bottom-[5%] left-[5%] max-w-[200px] transform rotate-[-3deg]">
-      <div class="bg-yellow-100 p-4 shadow-lg font-handwriting text-lg text-ink-black leading-snug">
-        Click the folder to access case files →
-      </div>
-      <Decoration variant="tape" class="absolute -top-3 left-1/2 transform -translate-x-1/2" rotation="-2deg" />
-    </div>
-
-  </div>
+  <footer style="margin-top: 4rem; padding-top: 1rem; border-top: 1px solid #333; color: var(--fg-dim); font-size: 11px;">
+    <span style="color: var(--accent);">●</span> SYSTEM ACTIVE
+  </footer>
 </DeskLayout>

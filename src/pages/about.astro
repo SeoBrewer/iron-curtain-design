@@ -1,77 +1,28 @@
 ---
 import DeskLayout from '../layouts/DeskLayout.astro';
-import Document from '../components/Document.astro';
-import Stamp from '../components/Stamp.astro';
-import Decoration from '../components/Decoration.astro';
 ---
 
-<DeskLayout title="PERSONNEL // Staff Roster">
-  
-  <div class="relative w-full min-h-screen">
-    
-    <!-- Back link -->
-    <a href="/" class="absolute top-4 left-4 z-50">
-      <div class="bg-yellow-50 px-3 py-1 font-handwriting text-sm shadow-md transform rotate-[-5deg] hover:rotate-0 transition-transform">
-        ← back to desk
-      </div>
-    </a>
+<DeskLayout title="Personnel">
+  <header style="margin-bottom: 2rem;">
+    <a href="/" style="font-size: 12px;">← back</a>
+  </header>
 
-    <!-- Main personnel document - center -->
-    <div class="absolute top-[10%] left-1/2 transform -translate-x-1/2 w-[90%] max-w-[600px]">
-      <Document type="aged" width="w-full">
-        <div class="font-typewriter">
-          <div class="text-center mb-6">
-            <p class="text-xs text-ink-black-weak">INTERNAL DOCUMENT // RESTRICTED</p>
-            <h1 class="text-xl font-bold mt-2">PERSONNEL ROSTER</h1>
-            <p class="text-xs mt-1">Central Records Division</p>
-          </div>
+  <h1 style="color: var(--fg-bright); font-size: 1rem; margin-bottom: 2rem;">Personnel Roster</h1>
 
-          <div class="border-t border-ink-black-weak/30 pt-4 space-y-4">
-            
-            <div class="flex gap-4 items-start">
-              <div class="w-16 h-20 bg-zinc-200 border border-zinc-400 flex items-center justify-center text-xs text-zinc-500">[PHOTO]</div>
-              <div>
-                <p class="font-bold">HANDLER: [REDACTED]</p>
-                <p class="text-xs text-ink-black-faded">Clearance: Level 5</p>
-                <p class="text-xs text-ink-black-faded">Assignment: Field Operations</p>
-                <p class="text-xs text-ink-black-faded">Status: <span class="text-green-800">ACTIVE</span></p>
-              </div>
-            </div>
+  <div style="color: var(--fg-dim); font-size: 11px; margin-bottom: 2rem;">CLEARANCE REQUIRED // LEVEL 3</div>
 
-            <div class="flex gap-4 items-start">
-              <div class="w-16 h-20 bg-zinc-200 border border-zinc-400 flex items-center justify-center text-xs text-zinc-500">[PHOTO]</div>
-              <div>
-                <p class="font-bold">ARCHIVIST: [REDACTED]</p>
-                <p class="text-xs text-ink-black-faded">Clearance: Level 3</p>
-                <p class="text-xs text-ink-black-faded">Assignment: Document Processing</p>
-                <p class="text-xs text-ink-black-faded">Status: <span class="text-green-800">ACTIVE</span></p>
-              </div>
-            </div>
-
-            <div class="flex gap-4 items-start">
-              <div class="w-16 h-20 bg-zinc-200 border border-zinc-400 flex items-center justify-center text-xs text-zinc-500">[PHOTO]</div>
-              <div>
-                <p class="font-bold">COURIER: [REDACTED]</p>
-                <p class="text-xs text-ink-black-faded">Clearance: Level 2</p>
-                <p class="text-xs text-ink-black-faded">Assignment: Secure Transport</p>
-                <p class="text-xs text-ink-black-faded">Status: <span class="text-amber-700">REASSIGNED</span></p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-        <Stamp variant="classified" class="absolute top-4 right-4" rotation="-8deg" />
-      </Document>
-      <Decoration variant="clip" class="absolute -top-6 left-12" rotation="-10deg" />
-    </div>
-
-    <!-- Scattered note -->
-    <div class="absolute bottom-[10%] right-[10%] transform rotate-[6deg] max-w-[180px]">
-      <div class="bg-yellow-100 p-3 shadow-lg font-handwriting text-sm">
-        Cross-reference with Berlin station personnel files.
-      </div>
-      <Decoration variant="tape" class="absolute -top-2 left-1/2 -translate-x-1/2" />
-    </div>
-
-  </div>
+  <ul style="list-style: none; padding: 0; margin: 0;">
+    <li style="margin-bottom: 1.5rem;">
+      <div style="color: var(--fg-bright);">HANDLER [REDACTED]</div>
+      <div style="color: var(--fg-dim); font-size: 13px;">Field Operations // Status: ACTIVE</div>
+    </li>
+    <li style="margin-bottom: 1.5rem;">
+      <div style="color: var(--fg-bright);">ARCHIVIST [REDACTED]</div>
+      <div style="color: var(--fg-dim); font-size: 13px;">Document Processing // Status: ACTIVE</div>
+    </li>
+    <li style="margin-bottom: 1.5rem;">
+      <div style="color: var(--fg-bright);">COURIER [REDACTED]</div>
+      <div style="color: var(--fg-dim); font-size: 13px;">Secure Transport // Status: REASSIGNED</div>
+    </li>
+  </ul>
 </DeskLayout>
