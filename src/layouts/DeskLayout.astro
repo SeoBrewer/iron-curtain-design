@@ -15,10 +15,42 @@ const { title = 'Cold War Archives' } = Astro.props;
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
+    <script is:inline>
+      // Check for saved theme or default to light
+      const theme = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+    </script>
   </head>
   <body>
     <div class="container">
+      <!-- Theme toggle in top right -->
+      <div style="position: fixed; top: 1rem; right: 1rem;">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+          <span id="theme-icon">◐</span>
+        </button>
+      </div>
+      
       <slot />
     </div>
+
+    <script is:inline>
+      const toggle = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-icon');
+      
+      function updateIcon() {
+        const current = document.documentElement.getAttribute('data-theme');
+        icon.textContent = current === 'dark' ? '○' : '●';
+      }
+      
+      updateIcon();
+      
+      toggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        updateIcon();
+      });
+    </script>
   </body>
 </html>

@@ -4,25 +4,30 @@ import DeskLayout from '../layouts/DeskLayout.astro';
 
 <DeskLayout title="Personnel">
   <header style="margin-bottom: 2rem;">
-    <a href="/" style="font-size: 12px;">← back</a>
+    <a href="/" style="font-size: 13px;">← back</a>
   </header>
 
-  <h1 style="color: var(--fg-bright); font-size: 1rem; margin-bottom: 2rem;">Personnel Roster</h1>
+  <h1 style="font-size: 1.3rem; margin-bottom: 0.5rem;" class="typewriter ink-text">Personnel Roster</h1>
+  <p style="color: var(--fg-dim); font-size: 11px; letter-spacing: 0.1em; margin-bottom: 2rem;" class="typewriter">
+    CLEARANCE REQUIRED // LEVEL 3
+  </p>
 
-  <div style="color: var(--fg-dim); font-size: 11px; margin-bottom: 2rem;">CLEARANCE REQUIRED // LEVEL 3</div>
+  <hr />
 
-  <ul style="list-style: none; padding: 0; margin: 0;">
+  <ul style="list-style: none; padding: 0; margin: 1.5rem 0;">
     <li style="margin-bottom: 1.5rem;">
-      <div style="color: var(--fg-bright);">HANDLER [REDACTED]</div>
+      <div style="color: var(--fg-bright);" class="typewriter">HANDLER <span class="redacted">CLASSIFIED</span></div>
       <div style="color: var(--fg-dim); font-size: 13px;">Field Operations // Status: ACTIVE</div>
     </li>
     <li style="margin-bottom: 1.5rem;">
-      <div style="color: var(--fg-bright);">ARCHIVIST [REDACTED]</div>
+      <div style="color: var(--fg-bright);" class="typewriter">ARCHIVIST <span class="redacted">CLASSIFIED</span></div>
       <div style="color: var(--fg-dim); font-size: 13px;">Document Processing // Status: ACTIVE</div>
     </li>
     <li style="margin-bottom: 1.5rem;">
-      <div style="color: var(--fg-bright);">COURIER [REDACTED]</div>
+      <div style="color: var(--fg-bright);" class="typewriter">COURIER <span class="redacted">CLASSIFIED</span></div>
       <div style="color: var(--fg-dim); font-size: 13px;">Secure Transport // Status: REASSIGNED</div>
     </li>
   </ul>
+
+  <hr />
 </DeskLayout>

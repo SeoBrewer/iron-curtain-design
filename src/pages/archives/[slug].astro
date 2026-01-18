@@ -14,24 +14,37 @@ const { dossier } = Astro.props;
 
 <DeskLayout title={dossier.title}>
   <header style="margin-bottom: 2rem;">
-    <a href="/" style="font-size: 12px;">← back</a>
+    <a href="/" style="font-size: 13px;">← back to files</a>
   </header>
 
   <article>
-    <div style="color: var(--fg-dim); font-size: 11px; letter-spacing: 0.1em; margin-bottom: 0.5rem;">
-      DOC: {dossier.slug.toUpperCase()} // {dossier.date}
+    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.75rem;">
+      <span style="color: var(--fg-dim); font-size: 11px; letter-spacing: 0.1em;" class="typewriter">
+        DOC: {dossier.slug.toUpperCase()}
+      </span>
+      <span style="color: var(--fg-dim); font-size: 12px;">
+        {dossier.date}
+      </span>
     </div>
     
-    <h1 style="color: var(--fg-bright); font-size: 1.2rem; margin-bottom: 1.5rem; line-height: 1.4;">
+    <h1 style="font-size: 1.3rem; margin-bottom: 1.5rem; line-height: 1.4;" class="typewriter ink-text">
       {dossier.title}
     </h1>
 
-    <div style="color: var(--fg); white-space: pre-line; line-height: 1.8;">
+    <div class="stamp" style="margin-bottom: 1.5rem;">
+      {dossier.status}
+    </div>
+
+    <hr />
+
+    <div style="white-space: pre-line; line-height: 1.85; margin-top: 1.5rem;" class="ink-text">
       {dossier.content}
     </div>
 
-    <div style="margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #333; color: var(--fg-dim); font-size: 11px;">
-      STATUS: <span style="color: var(--accent);">{dossier.status}</span>
+    <hr />
+
+    <div style="color: var(--fg-dim); font-size: 12px;" class="typewriter">
+      END OF DOCUMENT // CLASSIFICATION LEVEL 5
     </div>
   </article>
 </DeskLayout>

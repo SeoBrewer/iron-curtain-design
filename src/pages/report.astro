@@ -4,29 +4,34 @@ import DeskLayout from '../layouts/DeskLayout.astro';
 
 <DeskLayout title="Submit Intel">
   <header style="margin-bottom: 2rem;">
-    <a href="/" style="font-size: 12px;">← back</a>
+    <a href="/" style="font-size: 13px;">← back</a>
   </header>
 
-  <h1 style="color: var(--fg-bright); font-size: 1rem; margin-bottom: 2rem;">Submit Field Report</h1>
+  <h1 style="font-size: 1.3rem; margin-bottom: 0.5rem;" class="typewriter ink-text">Submit Field Report</h1>
+  <p style="color: var(--fg-dim); font-size: 11px; letter-spacing: 0.1em; margin-bottom: 2rem;" class="typewriter">
+    FORM 27-B/6 // ENCRYPTED CHANNEL
+  </p>
 
-  <form style="max-width: 400px;">
+  <hr />
+
+  <form style="max-width: 420px; margin-top: 1.5rem;">
     <div style="margin-bottom: 1.5rem;">
-      <label style="display: block; color: var(--fg-dim); font-size: 11px; margin-bottom: 0.3rem;">CODENAME</label>
-      <input type="text" style="width: 100%; background: transparent; border: none; border-bottom: 1px solid #444; color: var(--fg-bright); padding: 0.3rem 0; font-family: inherit; font-size: 14px;" />
+      <label style="display: block; color: var(--fg-dim); font-size: 11px; margin-bottom: 0.4rem; letter-spacing: 0.1em;" class="typewriter">CODENAME</label>
+      <input type="text" style="width: 100%;" placeholder="Enter assigned codename" />
     </div>
 
     <div style="margin-bottom: 1.5rem;">
-      <label style="display: block; color: var(--fg-dim); font-size: 11px; margin-bottom: 0.3rem;">STATION</label>
-      <input type="text" style="width: 100%; background: transparent; border: none; border-bottom: 1px solid #444; color: var(--fg-bright); padding: 0.3rem 0; font-family: inherit; font-size: 14px;" />
+      <label style="display: block; color: var(--fg-dim); font-size: 11px; margin-bottom: 0.4rem; letter-spacing: 0.1em;" class="typewriter">STATION</label>
+      <input type="text" style="width: 100%;" placeholder="Operating location" />
     </div>
 
     <div style="margin-bottom: 1.5rem;">
-      <label style="display: block; color: var(--fg-dim); font-size: 11px; margin-bottom: 0.3rem;">REPORT</label>
-      <textarea rows="6" style="width: 100%; background: transparent; border: 1px solid #333; color: var(--fg-bright); padding: 0.5rem; font-family: inherit; font-size: 14px; resize: none;"></textarea>
+      <label style="display: block; color: var(--fg-dim); font-size: 11px; margin-bottom: 0.4rem; letter-spacing: 0.1em;" class="typewriter">REPORT</label>
+      <textarea rows="6" style="width: 100%;" placeholder="Provide detailed observations..."></textarea>
     </div>
 
-    <button type="submit" style="background: #222; color: var(--fg-bright); border: 1px solid #444; padding: 0.5rem 1rem; font-family: inherit; font-size: 12px; cursor: pointer;">
-      TRANSMIT
-    </button>
+    <button type="submit">TRANSMIT</button>
   </form>
+
+  <hr style="margin-top: 2rem;" />
 </DeskLayout>
