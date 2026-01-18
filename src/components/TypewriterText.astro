@@ -1,0 +1,76 @@
+---
+interface Props {
+  as?: 'p' | 'h1' | 'h2' | 'h3' | 'span' | 'div';
+  variant?: 'elite' | 'pica' | 'rough';
+  class?: string;
+  animated?: boolean;
+}
+
+const { as: Tag = 'p', variant = 'elite', class: className, animated = false } = Astro.props;
+
+const variants = {
+  elite: 'font-typewriter text-lg leading-relaxed',
+  pica: 'font-typewriter font-bold text-xl leading-relaxed',
+  rough: 'font-typewriter-rough text-lg leading-relaxed text-ink-black-weak',
+};
+
+const variantClass = variants[variant] || variants.elite;
+const animationClass = animated ? 'animate-typing' : '';
+---
+
+<script>
+  import { audio } from '../utils/audio';
+
+  class TypewriterElement extends HTMLElement {
+    constructor() {
+      super();
+      if (this.dataset.animated === 'true') {
+        this.initAudio();
+      }
+    }
+
+    initAudio() {
+      // Simple intersection observer to start sound when visible? 
+      // Or just a timer since CSS animation runs immediately.
+      // Ideally we sync this with CSS steps, but for now let's just play random clicks
+      // while the animation runs (3.5s).
+      
+      const duration = 3500;
+      const chars = 40; // rough estimate from CSS steps
+      const interval = duration / chars;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            this.playTyping(chars, interval);
+            observer.disconnect();
+          }
+        });
+      });
+      observer.observe(this);
+    }
+
+    playTyping(count: number, interval: number) {
+      let i = 0;
+      const timer = setInterval(() => {
+        if (i >= count) {
+          clearInterval(timer);
+          audio.playReturn(); // Ding at end
+          return;
+        }
+        if (Math.random() > 0.1) { // Skip some for realism
+             audio.playTypewriterKey();
+        }
+        i++;
+      }, interval);
+    }
+  }
+
+  customElements.define('typewriter-text', TypewriterElement);
+</script>
+
+<typewriter-text data-animated={animated} class={`block ${className}`}>
+  <Tag class={`${variantClass} text-ink-bleed mb-4 ${animationClass}`}>
+    <slot />
+  </Tag>
+</typewriter-text>

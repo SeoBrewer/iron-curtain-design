@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import topSecretStamp from '../assets/stamp-top-secret.png';
+
+interface Props {
+  variant?: 'top-secret' | 'confidential' | 'approved';
+  color?: 'red' | 'blue' | 'black';
+  class?: string;
+  rotation?: string;
+}
+
+const { variant = 'top-secret', color = 'red', class: className, rotation = '-12deg' } = Astro.props;
+
+// For now, we rely on the specific top-secret asset for that variant.
+// Others could be CSS based or additional assets.
+---
+
+<div class={`absolute pointer-events-none z-20 mix-blend-multiply opacity-90 ${className}`} style={`transform: rotate(${rotation});`}>
+  {variant === 'top-secret' ? (
+    <img src={topSecretStamp.src} alt="TOP SECRET" class="w-48 h-auto" />
+  ) : (
+    <div class={`border-4 border-dashed p-2 text-2xl font-stamp uppercase tracking-widest text-${color === 'red' ? 'stamp-red' : 'stamp-blue'}`}>
+      {variant}
+    </div>
+  )}
+</div>

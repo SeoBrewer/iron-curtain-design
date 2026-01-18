@@ -1,0 +1,45 @@
+---
+import TypewriterText from './TypewriterText.astro';
+
+interface Props {
+  title: string;
+  slug: string;
+  date: string;
+  summary: string;
+  status?: string;
+}
+
+const { title, slug, date, summary, status = 'ACTIVE' } = Astro.props;
+---
+
+<a href={`/archives/${slug}`} class="block group">
+  <div class="relative bg-[#f0e6d3] p-6 h-64 w-full shadow-md transition-transform duration-300 transform hover:-translate-y-1 hover:shadow-xl rotate-1 group-hover:rotate-0">
+    <!-- Card Content -->
+    <div class="border-b border-blue-200 pb-2 mb-4 flex justify-between items-baseline">
+      <h3 class="font-typewriter font-bold text-lg uppercase text-ink-blue truncate">{title}</h3>
+      <span class="font-telex text-xs text-ink-black-faded">{date}</span>
+    </div>
+
+    <div class="mb-4">
+      <TypewriterText as="p" variant="elite" class="text-sm line-clamp-3">
+        {summary}
+      </TypewriterText>
+    </div>
+
+    <div class="absolute bottom-4 left-6 right-6 flex justify-between items-end">
+      <div class="font-stamp text-xs text-red-700 border-2 border-red-700 px-2 py-1 transform -rotate-6 opacity-70">
+        CONFIDENTIAL
+      </div>
+      <span class="font-typewriter text-xs text-ink-black-weak">REF: {slug.toUpperCase()}</span>
+    </div>
+
+    <!-- Paper Texture Overlay -->
+    <div class="absolute inset-0 bg-[#f0e6d3] opacity-20 pointer-events-none mix-blend-multiply filter contrast-125 noise-bg"></div>
+  </div>
+</a>
+
+<style>
+  .noise-bg {
+    background-image: var(--effect-grain);
+  }
+</style>

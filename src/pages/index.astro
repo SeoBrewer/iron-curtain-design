@@ -1,0 +1,56 @@
+---
+import DeskLayout from '../layouts/DeskLayout.astro';
+import Document from '../components/Document.astro';
+import TypewriterText from '../components/TypewriterText.astro';
+import Stamp from '../components/Stamp.astro';
+
+const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' }).replace(/\//g, '.');
+---
+
+<DeskLayout title="Mission Brief // Classified">
+  <!-- Main Briefing Document -->
+  <Document type="aged" class="mt-8 relative max-w-2xl transform rotate-1">
+    <Stamp variant="top-secret" class="-top-4 -right-4 transform rotate-12 opacity-80" />
+    
+    <div class="border-b-2 border-ink-black-faded mb-8 pb-4 flex justify-between items-end">
+      <div>
+        <h1 class="font-telex text-sm tracking-[0.2em] mb-1">INTELLIGENCE AGENCY</h1>
+        <p class="font-typewriter text-xs">CENTRAL ARCHIVE DIV.</p>
+      </div>
+      <div class="text-right">
+        <p class="font-typewriter text-xs">DOC NO: 847-B</p>
+        <p class="font-typewriter text-xs">DATE: {today}</p>
+      </div>
+    </div>
+
+    <TypewriterText as="h2" variant="pica" class="text-center mb-8 uppercase underline decoration-2 underline-offset-4">
+      MISSION BRIEFING
+    </TypewriterText>
+
+    <TypewriterText>
+      AGENT,
+    </TypewriterText>
+
+    <TypewriterText>
+      WELCOME TO THE ARCHIVES. YOUR CLEARANCE HAS BEEN VERIFIED.
+    </TypewriterText>
+
+    <TypewriterText>
+      YOU NOW HAVE ACCESS TO THE INTELLIGENCE DOSSIERS COLLECTED OVER THE LAST DECADE. THESE FILES CONTAIN SENSITIVE INFORMATION REGARDING [REDACTED] OPERATIONS.
+    </TypewriterText>
+
+    <TypewriterText>
+      PROCEED WITH CAUTION. ALL ACTIVITY IS MONITORED.
+    </TypewriterText>
+
+    <div class="mt-12 flex justify-between items-center text-ink-blue">
+      <div class="font-handwriting text-xl transform -rotate-2">
+        Director V.
+      </div>
+      <Stamp variant="approved" color="blue" rotation="-5deg" class="opacity-70 text-sm" />
+    </div>
+
+    <!-- Paper Clip Effect (CSS) -->
+    <div class="absolute -top-3 left-8 w-4 h-12 border-2 border-zinc-400 rounded-full z-20 shadow-sm bg-transparent"></div>
+  </Document>
+</DeskLayout>

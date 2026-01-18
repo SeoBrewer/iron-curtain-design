@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import agedPaper from '../assets/paper-aged.png';
+
+interface Props {
+  type?: 'fresh' | 'aged' | 'manila' | 'cardstock' | 'onion';
+  width?: string;
+  rotation?: string;
+  class?: string;
+}
+
+const { type = 'fresh', width = 'max-w-3xl', rotation = '0deg', class: className } = Astro.props;
+
+// Map types to solid colors if texture not loaded, or use specific backgrounds
+const colors = {
+  fresh: 'bg-[#faf6eb]',
+  aged: 'bg-[#f4edd8]', // Fallback color
+  manila: 'bg-[#c9a962]',
+  cardstock: 'bg-[#f0e6d3]',
+  onion: 'bg-white/90',
+};
+
+const bgClass = colors[type] || colors.fresh;
+---
+
+<div class={`relative ${width} mx-auto p-8 md:p-12 mb-8 ${bgClass} text-ink-black paper-shadow transform transition-transform duration-200 ease-in-out ${className}`} style={`transform: rotate(${rotation});`}>
+  <!-- Texture Overlay for Aged Paper -->
+  {type === 'aged' && (
+    <div class="absolute inset-0 pointer-events-none opacity-60 mix-blend-multiply z-0 overflow-hidden">
+      <img src={agedPaper.src} alt="" class="w-full h-full object-cover" />
+    </div>
+  )}
+  
+  <div class="relative z-10">
+    <slot />
+  </div>
+</div>

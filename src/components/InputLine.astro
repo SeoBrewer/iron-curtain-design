@@ -1,0 +1,53 @@
+---
+interface Props {
+  label: string;
+  name: string;
+  type?: 'text' | 'password' | 'email' | 'textarea';
+  placeholder?: string;
+  required?: boolean;
+}
+
+const { label, name, type = 'text', placeholder = '', required = false } = Astro.props;
+---
+
+<div class="mb-6 group">
+  <label for={name} class="block font-telex text-sm text-ink-black-faded tracking-widest mb-1 group-hover:text-ink-black-fresh transition-colors">
+    {label}
+  </label>
+  
+  <div class="relative">
+    {type === 'textarea' ? (
+      <textarea
+        id={name}
+        name={name}
+        rows="4"
+        required={required}
+        placeholder={placeholder}
+        class="w-full bg-transparent border-b-2 border-dashed border-ink-black-weak focus:border-ink-blue focus:border-solid outline-none font-typewriter text-ink-blue text-lg p-2 transition-all placeholder-black/20 resize-none"
+      ></textarea>
+    ) : (
+      <input
+        type={type}
+        id={name}
+        name={name}
+        required={required}
+        placeholder={placeholder}
+        class="w-full bg-transparent border-b-2 border-ink-black-weak focus:border-ink-blue outline-none font-typewriter text-ink-blue text-lg py-1 transition-all placeholder-black/20"
+      />
+    )}
+  </div>
+</div>
+
+<script>
+  import { audio } from '../utils/audio';
+
+  // Add typing sound to all inputs
+  const inputs = document.querySelectorAll('input, textarea');
+  inputs.forEach(input => {
+    input.addEventListener('input', () => {
+       if (Math.random() > 0.3) {
+         audio.playTypewriterKey();
+       }
+    });
+  });
+</script>

@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* Font Imports */
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&family=Permanent+Marker&family=Rock+Salt&family=Share+Tech+Mono&display=swap');
+
+@theme {
+  --font-typewriter: "Courier Prime", monospace;
+  --font-typewriter-rough: "Special Elite", monospace;
+  --font-handwriting: "Rock Salt", cursive;
+  --font-stamp: "Permanent Marker", cursive;
+  --font-telex: "Share Tech Mono", monospace;
+
+  --color-paper-fresh: #faf6eb;
+  --color-paper-aged: #f4edd8;
+  --color-paper-old: #e8dcc8;
+  --color-paper-yellow: #f5f0c4;
+  --color-paper-pink: #f5dde0;
+  --color-paper-blue: #dde5f0;
+  --color-paper-manila: #c9a962;
+  --color-paper-cardstock: #f0e6d3;
+
+  --color-ink-black-fresh: #1a1816;
+  --color-ink-black-faded: #3d3a36;
+  --color-ink-black-weak: #5c5954;
+  --color-ink-red: #8b2942;
+  --color-ink-blue: #1e3a5f;
+
+  --color-stamp-red: #c41e3a;
+  --color-stamp-red-faded: #d4747f;
+  --color-stamp-blue: #2b4b7c;
+  --color-stamp-blue-faded: #7a9cc4;
+  --color-stamp-purple: #5c4b8a;
+  --color-stamp-black: #1a1816;
+
+  --color-pen-blue: #1a3a6e;
+  --color-pen-black: #1a1816;
+  --color-pen-red: #9b1c31;
+}
+
+:root {
+  /* Effects */
+  --effect-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.1'/%3E%3C/svg%3E");
+}
+
+body {
+  background-color: #2a2826; /* Desk/Dark background */
+  font-family: var(--font-typewriter);
+  color: var(--color-ink-black-fresh);
+  -webkit-font-smoothing: none; /* Crisp pixelated look for retro feel */
+}
+
+/* Utility to make things look like paper */
+.paper-shadow {
+  box-shadow: 1px 1px 0 rgba(0,0,0,0.1), 3px 3px 0 rgba(0,0,0,0.1), 5px 5px 5px rgba(0,0,0,0.2);
+}
+
+.text-ink-bleed {
+  text-shadow: 0 0 1px rgba(0,0,0,0.1);
+  filter: blur(0.2px) contrast(1.2);
+}
+
+/* Typing Animation */
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: orange }
+}
+
+.animate-typing {
+  overflow: hidden;
+  border-right: .15em solid orange;
+  white-space: nowrap;
+  animation: 
+    typing 3.5s steps(40, end),
+    blink-caret .75s step-end infinite;
+  max-width: fit-content;
+}

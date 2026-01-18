@@ -1,0 +1,52 @@
+---
+import DeskLayout from '../../layouts/DeskLayout.astro';
+import Document from '../../components/Document.astro';
+import TypewriterText from '../../components/TypewriterText.astro';
+import Stamp from '../../components/Stamp.astro';
+import { dossiers } from '../../data/dossiers';
+
+export function getStaticPaths() {
+  return dossiers.map((dossier) => ({
+    params: { slug: dossier.slug },
+    props: { dossier },
+  }));
+}
+
+const { dossier } = Astro.props;
+---
+
+<DeskLayout title={`Dossier // ${dossier.title}`}>
+  <div class="w-full max-w-4xl relative">
+    <a href="/archives" class="block mb-8 font-telex text-white/50 hover:text-white transition-colors">
+      &larr; RETURN TO ARCHIVES
+    </a>
+
+    <Document type={dossier.bgType as any} class="relative min-h-[600px] shadow-2xl skew-y-1">
+       {/* Header */}
+       <div class="flex justify-between items-start border-b-2 border-ink-black-weak pb-6 mb-8">
+         <div>
+           <h1 class="font-typewriter font-bold text-2xl uppercase tracking-widest">{dossier.title}</h1>
+           <p class="font-telex text-sm mt-2">REF: {dossier.slug.toUpperCase()} // DATE: {dossier.date}</p>
+         </div>
+         <Stamp variant={dossier.status === 'CLASSIFIED' ? 'top-secret' : 'confidential'} class="opacity-80 rotate-12 relative -top-2" />
+       </div>
+
+       {/* Content */}
+       <div class="whitespace-pre-line">
+         <TypewriterText variant="elite">
+           {dossier.content}
+         </TypewriterText>
+       </div>
+
+       {/* Footer */}
+       <div class="mt-16 pt-8 border-t border-ink-black-weak flex justify-between items-end">
+          <div class="text-xs font-telex text-ink-black-weak">
+            AUTHORIZED BY: DIRECTORATE
+            <br />
+            CLEARANCE: LEVEL 4
+          </div>
+          <Stamp variant="approved" color="black" rotation="-3deg" class="opacity-60 scale-75" />
+       </div>
+    </Document>
+  </div>
+</DeskLayout>

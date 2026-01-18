@@ -1,0 +1,21 @@
+---
+import DeskLayout from '../../layouts/DeskLayout.astro';
+import DossierCard from '../../components/DossierCard.astro';
+import Stamp from '../../components/Stamp.astro';
+import { dossiers } from '../../data/dossiers';
+---
+
+<DeskLayout title="Archives // Index">
+  <div class="w-full max-w-6xl relative">
+    <div class="mb-12 border-b-2 border-zinc-700 pb-4 flex justify-between items-end">
+      <h1 class="font-telex text-4xl text-white/80 tracking-widest">ARCHIVES</h1>
+      <Stamp variant="approved" color="blue" class="relative top-4 right-0 transform rotate-12 opacity-50" />
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 p-4">
+      {dossiers.map((dossier) => (
+        <DossierCard {...dossier} />
+      ))}
+    </div>
+  </div>
+</DeskLayout>

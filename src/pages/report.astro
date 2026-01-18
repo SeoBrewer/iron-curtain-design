@@ -1,0 +1,75 @@
+---
+import DeskLayout from '../layouts/DeskLayout.astro';
+import Document from '../components/Document.astro';
+import InputLine from '../components/InputLine.astro';
+import Stamp from '../components/Stamp.astro';
+import TypewriterText from '../components/TypewriterText.astro';
+---
+
+<DeskLayout title="Field Report // Submit">
+  <Document type="fresh" class="max-w-2xl relative min-h-[600px]">
+    <div class="border-b-4 border-double border-black mb-8 pb-2 flex justify-between items-center">
+      <h1 class="font-telex text-2xl tracking-[0.2em] font-bold">FIELD REPORT FORM 22-B</h1>
+      <span class="font-typewriter text-xs">CONFIDENTIAL</span>
+    </div>
+
+    <form id="mission-form" class="space-y-4">
+      <InputLine label="AGENT CODENAME" name="codename" required />
+      <InputLine label="LOCATION" name="location" required />
+      <InputLine label="DATE" name="date" type="text" placeholder="YYYY.MM.DD" required />
+      
+      <InputLine label="INTELLIGENCE SUMMARY" name="summary" type="textarea" required />
+
+      <div class="mt-8 pt-4 border-t border-black flex justify-end">
+        <button 
+          type="submit" 
+          class="font-stamp text-xl border-2 border-ink-black-fresh px-6 py-2 transform hover:-rotate-1 hover:scale-105 transition-all focus:outline-none focus:ring-2 ring-offset-2 ring-gray-500 uppercase"
+        >
+          [ TRANSMIT REPORT ]
+        </button>
+      </div>
+    </form>
+
+    <!-- Success Stamp Overlay -->
+    <div id="stamp-container" class="absolute bottom-16 right-16 opacity-0 pointer-events-none transition-opacity duration-200 transform scale-150">
+      <Stamp variant="top-secret" rotation="-15deg" />
+    </div>
+    
+    <!-- Loading Overlay -->
+     <div id="processing" class="absolute inset-0 bg-white/50 hidden flex-col items-center justify-center z-50">
+        <span class="font-telex text-xl animate-pulse">ENCRYPTING TRANSMISSION...</span>
+     </div>
+
+  </Document>
+</DeskLayout>
+
+<script>
+  import { audio } from '../utils/audio';
+
+  const form = document.getElementById('mission-form');
+  const stampContainer = document.getElementById('stamp-container');
+  const processing = document.getElementById('processing');
+
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      // Simulate Processing
+      if (processing) processing.classList.remove('hidden');
+      audio.playTypewriterKey(); // Just a sound for start
+
+      setTimeout(() => {
+        if (processing) processing.classList.add('hidden');
+        
+        // Show stamp
+        if (stampContainer) {
+          stampContainer.classList.remove('opacity-0', 'scale-150');
+          stampContainer.classList.add('opacity-100', 'scale-100');
+          
+          // Play thud sound
+          audio.playStamp();
+        }
+      }, 1500);
+    });
+  }
+</script>
