@@ -3,68 +3,82 @@ import DeskLayout from '../layouts/DeskLayout.astro';
 import Document from '../components/Document.astro';
 import InputLine from '../components/InputLine.astro';
 import Stamp from '../components/Stamp.astro';
-import TypewriterText from '../components/TypewriterText.astro';
+import Decoration from '../components/Decoration.astro';
 ---
 
-<DeskLayout title="Field Report // Submit">
-  <Document type="fresh" class="max-w-2xl relative min-h-[600px]">
-    <div class="border-b-4 border-double border-black mb-8 pb-2 flex justify-between items-center">
-      <h1 class="font-telex text-2xl tracking-[0.2em] font-bold">FIELD REPORT FORM 22-B</h1>
-      <span class="font-typewriter text-xs">CONFIDENTIAL</span>
-    </div>
-
-    <form id="mission-form" class="space-y-4">
-      <InputLine label="AGENT CODENAME" name="codename" required />
-      <InputLine label="LOCATION" name="location" required />
-      <InputLine label="DATE" name="date" type="text" placeholder="YYYY.MM.DD" required />
-      
-      <InputLine label="INTELLIGENCE SUMMARY" name="summary" type="textarea" required />
-
-      <div class="mt-8 pt-4 border-t border-black flex justify-end relative">
-        <button 
-          type="submit" 
-          class="font-handwriting text-2xl bg-yellow-200 text-ink-black-fresh px-6 py-4 shadow-md rotate-2 hover:rotate-0 hover:scale-105 transition-all text-center leading-none paper-shadow"
-          style="clip-path: polygon(0% 0%, 100% 0%, 100% 90%, 95% 100%, 0% 100%);"
-        >
-          Submit Intel
-        </button>
-      </div>
-    </form>
-
-    <!-- Success Stamp Overlay -->
-    <div id="stamp-container" class="absolute bottom-16 right-16 opacity-0 pointer-events-none transition-opacity duration-200 transform scale-150">
-      <Stamp variant="top-secret" rotation="-15deg" />
-    </div>
+<DeskLayout title="SUBMIT INTEL // Field Report">
+  
+  <div class="relative w-full min-h-screen">
     
-    <!-- Loading Overlay -->
-     <div id="processing" class="absolute inset-0 bg-white/50 hidden flex-col items-center justify-center z-50">
-        <span class="font-telex text-xl animate-pulse">ENCRYPTING TRANSMISSION...</span>
-     </div>
+    <!-- Back link -->
+    <a href="/" class="absolute top-4 left-4 z-50">
+      <div class="bg-yellow-50 px-3 py-1 font-handwriting text-sm shadow-md transform rotate-[-5deg] hover:rotate-0 transition-transform">
+        ← back to desk
+      </div>
+    </a>
 
-  </Document>
+    <!-- Main report form document - slightly off-center -->
+    <div class="absolute top-[8%] left-[52%] transform -translate-x-1/2 rotate-[-2deg] w-[90%] max-w-[550px]">
+      <Document type="fresh" width="w-full">
+        <div class="font-typewriter">
+          <div class="text-center mb-6">
+            <p class="text-xs text-ink-black-weak">FORM 27-B/6</p>
+            <h1 class="text-xl font-bold mt-2">FIELD REPORT</h1>
+            <p class="text-xs mt-1">Submit intelligence to Central Command</p>
+          </div>
+
+          <form class="space-y-6">
+            <InputLine label="AGENT CODENAME" placeholder="Enter your assigned codename" />
+            <InputLine label="STATION" placeholder="Operating location" />
+            <InputLine label="DATE OF OBSERVATION" placeholder="YYYY.MM.DD" />
+            
+            <div>
+              <label class="block text-xs text-ink-black-weak mb-2 uppercase tracking-wider">REPORT DETAILS</label>
+              <textarea 
+                class="w-full bg-transparent border-b-2 border-dotted border-ink-black-weak/50 focus:border-ink-black-faded p-2 font-typewriter text-sm resize-none outline-none"
+                rows="6"
+                placeholder="Provide detailed account of observations..."
+              ></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs text-ink-black-weak mb-2 uppercase tracking-wider">CLASSIFICATION LEVEL</label>
+              <div class="flex gap-4 font-typewriter text-sm">
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="classification" value="routine" class="accent-ink-black" />
+                  ROUTINE
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="classification" value="priority" class="accent-ink-black" />
+                  PRIORITY
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="classification" value="urgent" class="accent-ink-black" />
+                  <span class="text-ink-red">URGENT</span>
+                </label>
+              </div>
+            </div>
+
+            <button 
+              type="submit" 
+              class="w-full mt-6 py-3 bg-zinc-800 text-white font-typewriter uppercase tracking-widest text-sm hover:bg-zinc-700 transition-colors"
+            >
+              TRANSMIT REPORT
+            </button>
+          </form>
+        </div>
+      </Document>
+      <Decoration variant="clip" class="absolute -top-6 right-8" rotation="15deg" />
+    </div>
+
+    <!-- Instructions note -->
+    <div class="absolute bottom-[15%] left-[5%] transform rotate-[-4deg] max-w-[200px]">
+      <div class="bg-yellow-100 p-3 shadow-lg font-handwriting text-sm leading-snug">
+        All reports subject to review.<br/>
+        Use only approved codenames.
+      </div>
+      <Decoration variant="tape" class="absolute -top-2 left-1/2 -translate-x-1/2" rotation="-5deg" />
+    </div>
+
+  </div>
 </DeskLayout>
-
-<script>
-  const form = document.getElementById('mission-form');
-  const stampContainer = document.getElementById('stamp-container');
-  const processing = document.getElementById('processing');
-
-  if (form) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      
-      // Simulate Processing
-      if (processing) processing.classList.remove('hidden');
-
-      setTimeout(() => {
-        if (processing) processing.classList.add('hidden');
-        
-        // Show stamp
-        if (stampContainer) {
-          stampContainer.classList.remove('opacity-0', 'scale-150');
-          stampContainer.classList.add('opacity-100', 'scale-100');
-        }
-      }, 1500);
-    });
-  }
-</script>

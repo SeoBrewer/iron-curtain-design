@@ -1,52 +1,77 @@
 ---
 import DeskLayout from '../layouts/DeskLayout.astro';
 import Document from '../components/Document.astro';
-import TypewriterText from '../components/TypewriterText.astro';
-
-const agents = [
-  { name: 'Archer, S.', rank: 'Field Agent', status: 'Active' },
-  { name: 'Bond, J.', rank: 'Commander', status: 'Active' },
-  { name: 'Bourne, J.', rank: 'Unknown', status: 'MIA' },
-  { name: 'Hunt, E.', rank: 'IMF Point', status: 'Active' },
-  { name: 'Smiley, G.', rank: 'Analyst', status: 'Retired' },
-];
+import Stamp from '../components/Stamp.astro';
+import Decoration from '../components/Decoration.astro';
 ---
 
-<DeskLayout title="Personnel // Roster">
-  <Document type="cardstock" class="max-w-4xl rotate-1">
-    <div class="border-b-2 border-black mb-8">
-      <h1 class="font-typewriter font-bold text-3xl mb-2">PERSONNEL ROSTER</h1>
+<DeskLayout title="PERSONNEL // Staff Roster">
+  
+  <div class="relative w-full min-h-screen">
+    
+    <!-- Back link -->
+    <a href="/" class="absolute top-4 left-4 z-50">
+      <div class="bg-yellow-50 px-3 py-1 font-handwriting text-sm shadow-md transform rotate-[-5deg] hover:rotate-0 transition-transform">
+        ← back to desk
+      </div>
+    </a>
+
+    <!-- Main personnel document - center -->
+    <div class="absolute top-[10%] left-1/2 transform -translate-x-1/2 w-[90%] max-w-[600px]">
+      <Document type="aged" width="w-full">
+        <div class="font-typewriter">
+          <div class="text-center mb-6">
+            <p class="text-xs text-ink-black-weak">INTERNAL DOCUMENT // RESTRICTED</p>
+            <h1 class="text-xl font-bold mt-2">PERSONNEL ROSTER</h1>
+            <p class="text-xs mt-1">Central Records Division</p>
+          </div>
+
+          <div class="border-t border-ink-black-weak/30 pt-4 space-y-4">
+            
+            <div class="flex gap-4 items-start">
+              <div class="w-16 h-20 bg-zinc-200 border border-zinc-400 flex items-center justify-center text-xs text-zinc-500">[PHOTO]</div>
+              <div>
+                <p class="font-bold">HANDLER: [REDACTED]</p>
+                <p class="text-xs text-ink-black-faded">Clearance: Level 5</p>
+                <p class="text-xs text-ink-black-faded">Assignment: Field Operations</p>
+                <p class="text-xs text-ink-black-faded">Status: <span class="text-green-800">ACTIVE</span></p>
+              </div>
+            </div>
+
+            <div class="flex gap-4 items-start">
+              <div class="w-16 h-20 bg-zinc-200 border border-zinc-400 flex items-center justify-center text-xs text-zinc-500">[PHOTO]</div>
+              <div>
+                <p class="font-bold">ARCHIVIST: [REDACTED]</p>
+                <p class="text-xs text-ink-black-faded">Clearance: Level 3</p>
+                <p class="text-xs text-ink-black-faded">Assignment: Document Processing</p>
+                <p class="text-xs text-ink-black-faded">Status: <span class="text-green-800">ACTIVE</span></p>
+              </div>
+            </div>
+
+            <div class="flex gap-4 items-start">
+              <div class="w-16 h-20 bg-zinc-200 border border-zinc-400 flex items-center justify-center text-xs text-zinc-500">[PHOTO]</div>
+              <div>
+                <p class="font-bold">COURIER: [REDACTED]</p>
+                <p class="text-xs text-ink-black-faded">Clearance: Level 2</p>
+                <p class="text-xs text-ink-black-faded">Assignment: Secure Transport</p>
+                <p class="text-xs text-ink-black-faded">Status: <span class="text-amber-700">REASSIGNED</span></p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <Stamp variant="classified" class="absolute top-4 right-4" rotation="-8deg" />
+      </Document>
+      <Decoration variant="clip" class="absolute -top-6 left-12" rotation="-10deg" />
     </div>
 
-    <table class="w-full text-left font-typewriter border-collapse">
-      <thead>
-        <tr class="border-b border-black">
-          <th class="py-2">NAME</th>
-          <th class="py-2">RANK</th>
-          <th class="py-2">STATUS</th>
-          <th class="py-2">ACTION</th>
-        </tr>
-      </thead>
-      <tbody>
-        {agents.map((agent) => (
-          <tr class="border-b border-black/20 hover:bg-black/5">
-            <td class="py-3">{agent.name}</td>
-            <td class="py-3">{agent.rank}</td>
-            <td class="py-3">
-              <span class={`px-2 py-1 text-xs font-bold text-white ${agent.status === 'Active' ? 'bg-green-700' : 'bg-red-700'}`}>
-                {agent.status.toUpperCase()}
-              </span>
-            </td>
-            <td class="py-3">
-              <a href="#" class="text-blue-900 hover:underline decoration-wavy">[VIEW FILE]</a>
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-    
-    <div class="mt-8 text-center font-handwriting text-ink-red text-lg transform -rotate-2">
-      Updated 0800 Hours - Do Not Remove From Office
+    <!-- Scattered note -->
+    <div class="absolute bottom-[10%] right-[10%] transform rotate-[6deg] max-w-[180px]">
+      <div class="bg-yellow-100 p-3 shadow-lg font-handwriting text-sm">
+        Cross-reference with Berlin station personnel files.
+      </div>
+      <Decoration variant="tape" class="absolute -top-2 left-1/2 -translate-x-1/2" />
     </div>
-  </Document>
+
+  </div>
 </DeskLayout>
