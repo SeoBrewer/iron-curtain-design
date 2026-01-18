@@ -1,37 +1,38 @@
 ---
+/**
+ * TypewriterText - Displays text with a typewriter animation effect
+ * Minimal design: just animated text, no sounds or visual clutter
+ */
 interface Props {
-  as?: 'p' | 'h1' | 'h2' | 'h3' | 'span' | 'div';
-  variant?: 'elite' | 'pica' | 'rough';
+  text: string;
+  speed?: number; // ms per character
   class?: string;
-  animated?: boolean;
 }
 
-const { as: Tag = 'p', variant = 'elite', class: className, animated = false } = Astro.props;
-
-const variants = {
-  elite: 'font-typewriter text-lg leading-relaxed',
-  pica: 'font-typewriter font-bold text-xl leading-relaxed',
-  rough: 'font-typewriter-rough text-lg leading-relaxed text-ink-black-weak',
-};
-
-const variantClass = variants[variant] || variants.elite;
-const animationClass = animated ? 'animate-typing' : '';
+const { text, speed = 30, class: className } = Astro.props;
+const id = `tw-${Math.random().toString(36).slice(2, 9)}`;
 ---
 
-<script>
-  class TypewriterElement extends HTMLElement {
-    constructor() {
-      super();
-      // Logic simplified, sound removed.
-    }
+<span id={id} class={`typewriter ink-text ${className || ''}`} data-text={text} data-speed={speed}></span>
+
+<script define:vars={{ id, text, speed }}>
+  const el = document.getElementById(id);
+  if (el) {
+    let i = 0;
+    const type = () => {
+      if (i < text.length) {
+        el.textContent += text.charAt(i);
+        i++;
+        setTimeout(type, speed);
+      }
+    };
+    // Start typing when element is visible
+    const observer = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        type();
+        observer.disconnect();
+      }
+    });
+    observer.observe(el);
   }
-
-  customElements.define('typewriter-text', TypewriterElement);
 </script>
-
-<typewriter-text data-animated={animated} class={`block ${className}`}>
-  <!-- Use text-ink-real for the SVG filter effect -->
-  <Tag class={`${variantClass} text-ink-real mb-4 ${animationClass}`}>
-    <slot />
-  </Tag>
-</typewriter-text>

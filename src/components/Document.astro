@@ -1,61 +1,33 @@
 ---
-import { Image } from 'astro:assets';
-import agedPaper from '../assets/paper-aged.png'; 
-import carbonPaper from '../assets/carbon-paper.png';
-import tornEdge from '../assets/torn-edge.png';
-
+/**
+ * Document - A styled document/paper container
+ * Minimal design: subtle background difference, no images
+ */
 interface Props {
-  type?: 'fresh' | 'aged' | 'manila' | 'cardstock' | 'onion';
-  width?: string;
-  rotation?: string;
+  variant?: 'default' | 'highlight' | 'faded';
   class?: string;
 }
 
-const { type = 'fresh', width = 'max-w-3xl', class: className } = Astro.props;
-
-// Semi-random rotation for organic feel
-const rotationVal = Astro.props.rotation || `${(Math.random() * 3 - 1.5).toFixed(1)}deg`;
-
-const colors = {
-  fresh: 'bg-[#f5f0e1]',
-  aged: 'bg-[#e8dcc8]', 
-  manila: 'bg-[#d4b896]',
-  cardstock: 'bg-[#e0d5c0]',
-  onion: 'bg-[#d8e0e8]', 
-};
-
-const bgClass = colors[type] || colors.fresh;
+const { variant = 'default', class: className } = Astro.props;
 ---
 
-<div class={`relative ${width} p-6 md:p-8 ${bgClass} transition-all duration-300 ${className}`} 
-     style={`transform: rotate(${rotationVal}); box-shadow: 4px 4px 0 rgba(0,0,0,0.1), 8px 8px 20px rgba(0,0,0,0.3), 15px 15px 40px rgba(0,0,0,0.2);`}>
-
-  <!-- Torn top edge -->
-  <div class="absolute -top-3 left-0 right-0 h-8 overflow-hidden pointer-events-none opacity-70">
-    <img src={tornEdge.src} alt="" class="w-full h-full object-cover object-bottom" />
-  </div>
-
-  <!-- Paper texture overlay for aged types -->
-  {type === 'aged' && (
-    <div class="absolute inset-0 pointer-events-none opacity-50 mix-blend-multiply z-0 overflow-hidden">
-      <img src={agedPaper.src} alt="" class="w-full h-full object-cover" />
-    </div>
-  )}
-
-  {type === 'onion' && (
-    <div class="absolute inset-0 pointer-events-none opacity-30 mix-blend-multiply z-0 overflow-hidden">
-      <img src={carbonPaper.src} alt="" class="w-full h-full object-cover" />
-    </div>
-  )}
-
-  <!-- Subtle noise grain -->
-  <div class="absolute inset-0 pointer-events-none opacity-10 mix-blend-overlay z-0" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 100 100%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%221.2%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E');"></div>
-
-  <!-- Light reflection hint -->
-  <div class="absolute inset-0 pointer-events-none z-10 bg-gradient-to-br from-white/5 to-transparent"></div>
-
-  <!-- Content -->
-  <div class="relative z-20">
-    <slot />
-  </div>
+<div class={`document document-${variant} ${className || ''}`}>
+  <slot />
 </div>
+
+<style>
+  .document {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    margin: 1rem 0;
+  }
+  
+  .document-highlight {
+    border-left: 3px solid var(--accent);
+  }
+  
+  .document-faded {
+    opacity: 0.7;
+  }
+</style>

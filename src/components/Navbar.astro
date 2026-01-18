@@ -1,34 +1,57 @@
 ---
-const links = [
-  { href: '/', label: 'MISSION BRIEF' },
-  { href: '/archives', label: 'ARCHIVES' },
-  { href: '/about', label: 'PERSONNEL' },
-  { href: '/report', label: 'SUBMIT INTEL' },
-];
+/**
+ * Navbar - Simple text navigation
+ * Minimal design: just links separated by dots
+ */
+interface Props {
+  active?: string;
+}
 
-const { pathname } = Astro.url;
+const { active } = Astro.props;
+
+const links = [
+  { href: '/', label: 'files' },
+  { href: '/about', label: 'personnel' },
+  { href: '/report', label: 'submit' },
+];
 ---
 
-<nav class="fixed top-0 left-0 w-full z-50 flex justify-center items-end h-16 pointer-events-none">
-  <div class="flex space-x-2 pointer-events-auto transform translate-y-2">
-    {links.map((link) => {
-      const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href));
-      return (
-        <a
-          href={link.href}
-          class={`
-            relative px-6 py-2 rounded-t-lg font-typewriter font-bold text-sm tracking-wider
-            transition-transform duration-300 ease-out hover:-translate-y-1
-            ${isActive 
-              ? 'bg-[#c9a962] text-ink-black-fresh shadow-lg translate-y-0 z-10' 
-              : 'bg-[#b89b5a] text-ink-black-faded shadow-md translate-y-2 hover:translate-y-0 z-0'}
-          `}
-        >
-           {/* Tab Top Texture/Highlight */}
-           <span class="absolute inset-x-0 top-0 h-1 bg-white/20 rounded-t-lg"></span>
-           {link.label}
-        </a>
-      );
-    })}
-  </div>
+<nav class="navbar">
+  {links.map((link, i) => (
+    <>
+      <a 
+        href={link.href} 
+        class={active === link.label ? 'active' : ''}
+      >
+        {link.label}
+      </a>
+      {i < links.length - 1 && <span class="sep"> · </span>}
+    </>
+  ))}
 </nav>
+
+<style>
+  .navbar {
+    margin-bottom: 2rem;
+    font-size: 14px;
+  }
+  
+  a {
+    color: var(--link);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  
+  a:hover {
+    border-bottom-color: var(--link);
+  }
+  
+  a.active {
+    color: var(--fg-bright);
+  }
+  
+  .sep {
+    color: var(--fg-dim);
+  }
+</style>

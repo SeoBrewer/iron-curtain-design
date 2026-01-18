@@ -1,5 +1,7 @@
 ---
 import DeskLayout from '../layouts/DeskLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Decoration from '../components/Decoration.astro';
 ---
 
 <DeskLayout title="Personnel">
@@ -12,22 +14,28 @@ import DeskLayout from '../layouts/DeskLayout.astro';
     CLEARANCE REQUIRED // LEVEL 3
   </p>
 
-  <hr />
+  <Decoration variant="separator" />
 
   <ul style="list-style: none; padding: 0; margin: 1.5rem 0;">
     <li style="margin-bottom: 1.5rem;">
-      <div style="color: var(--fg-bright);" class="typewriter">HANDLER <span class="redacted">CLASSIFIED</span></div>
+      <div style="color: var(--fg-bright);" class="typewriter">
+        HANDLER <Decoration variant="redacted">CLASSIFIED</Decoration>
+      </div>
       <div style="color: var(--fg-dim); font-size: 13px;">Field Operations // Status: ACTIVE</div>
     </li>
     <li style="margin-bottom: 1.5rem;">
-      <div style="color: var(--fg-bright);" class="typewriter">ARCHIVIST <span class="redacted">CLASSIFIED</span></div>
+      <div style="color: var(--fg-bright);" class="typewriter">
+        ARCHIVIST <Decoration variant="redacted">CLASSIFIED</Decoration>
+      </div>
       <div style="color: var(--fg-dim); font-size: 13px;">Document Processing // Status: ACTIVE</div>
     </li>
     <li style="margin-bottom: 1.5rem;">
-      <div style="color: var(--fg-bright);" class="typewriter">COURIER <span class="redacted">CLASSIFIED</span></div>
+      <div style="color: var(--fg-bright);" class="typewriter">
+        COURIER <Decoration variant="redacted">CLASSIFIED</Decoration>
+      </div>
       <div style="color: var(--fg-dim); font-size: 13px;">Secure Transport // Status: REASSIGNED</div>
     </li>
   </ul>
 
-  <hr />
+  <Decoration variant="separator" />
 </DeskLayout>

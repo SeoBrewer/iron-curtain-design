@@ -1,5 +1,7 @@
 ---
 import DeskLayout from '../layouts/DeskLayout.astro';
+import InputLine from '../components/InputLine.astro';
+import Decoration from '../components/Decoration.astro';
 ---
 
 <DeskLayout title="Submit Intel">
@@ -12,19 +14,12 @@ import DeskLayout from '../layouts/DeskLayout.astro';
     FORM 27-B/6 // ENCRYPTED CHANNEL
   </p>
 
-  <hr />
+  <Decoration variant="separator" />
 
   <form style="max-width: 420px; margin-top: 1.5rem;">
-    <div style="margin-bottom: 1.5rem;">
-      <label style="display: block; color: var(--fg-dim); font-size: 11px; margin-bottom: 0.4rem; letter-spacing: 0.1em;" class="typewriter">CODENAME</label>
-      <input type="text" style="width: 100%;" placeholder="Enter assigned codename" />
-    </div>
-
-    <div style="margin-bottom: 1.5rem;">
-      <label style="display: block; color: var(--fg-dim); font-size: 11px; margin-bottom: 0.4rem; letter-spacing: 0.1em;" class="typewriter">STATION</label>
-      <input type="text" style="width: 100%;" placeholder="Operating location" />
-    </div>
-
+    <InputLine label="Codename" placeholder="Enter assigned codename" />
+    <InputLine label="Station" placeholder="Operating location" />
+    
     <div style="margin-bottom: 1.5rem;">
       <label style="display: block; color: var(--fg-dim); font-size: 11px; margin-bottom: 0.4rem; letter-spacing: 0.1em;" class="typewriter">REPORT</label>
       <textarea rows="6" style="width: 100%;" placeholder="Provide detailed observations..."></textarea>
@@ -33,5 +28,5 @@ import DeskLayout from '../layouts/DeskLayout.astro';
     <button type="submit">TRANSMIT</button>
   </form>
 
-  <hr style="margin-top: 2rem;" />
+  <Decoration variant="separator" class="margin-top: 2rem;" />
 </DeskLayout>

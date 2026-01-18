@@ -1,37 +1,57 @@
 ---
-import coffeeStain from '../assets/coffee-stain.png';
-import dirtyTape from '../assets/dirty-tape.png';
-import rustedPaperclip from '../assets/rusted-paperclip.png';
-import rustedStaple from '../assets/rusted-staple.png';
-
+/**
+ * Decoration - Visual accents for documents (now minimal)
+ * These are now subtle text-based decorations instead of images
+ */
 interface Props {
-  variant: 'tape' | 'coffee' | 'clip' | 'staple';
+  variant: 'redacted' | 'note' | 'separator';
   class?: string;
-  rotation?: string;
 }
 
-const { variant, class: className, rotation = '0deg' } = Astro.props;
+const { variant, class: className } = Astro.props;
 ---
 
-<div class={`absolute pointer-events-none z-30 ${className}`} style={`transform: rotate(${rotation});`}>
-  {variant === 'tape' && (
-      <div class="w-32 h-12 opacity-90 mix-blend-multiply filter sepia-[0.3]">
-        <img src={dirtyTape.src} alt="" class="w-full h-full object-contain" />
-      </div>
-  )}
-  {variant === 'coffee' && (
-      <div class="w-32 h-32 mix-blend-multiply opacity-50">
-        <img src={coffeeStain.src} alt="" class="w-full h-full object-contain" />
-      </div>
-  )}
-  {variant === 'clip' && (
-      <div class="w-16 h-32 drop-shadow-md">
-        <img src={rustedPaperclip.src} alt="" class="w-full h-full object-contain" />
-      </div>
-  )}
-  {variant === 'staple' && (
-      <div class="w-8 h-4 opacity-90">
-         <img src={rustedStaple.src} alt="" class="w-full h-full object-contain" />
-      </div>
-   )}
-</div>
+{variant === 'redacted' && (
+  <span class={`redacted ${className || ''}`}>
+    <slot>REDACTED</slot>
+  </span>
+)}
+
+{variant === 'note' && (
+  <aside class={`note ${className || ''}`}>
+    <slot />
+  </aside>
+)}
+
+{variant === 'separator' && (
+  <hr class={`separator ${className || ''}`} />
+)}
+
+<style>
+  .redacted {
+    background: var(--fg);
+    color: var(--fg);
+    padding: 0 0.3em;
+    user-select: none;
+    cursor: not-allowed;
+  }
+  
+  .redacted:hover {
+    background: var(--fg-dim);
+  }
+  
+  .note {
+    color: var(--fg-dim);
+    font-size: 13px;
+    font-style: italic;
+    padding-left: 1rem;
+    border-left: 2px solid var(--border);
+    margin: 1rem 0;
+  }
+  
+  .separator {
+    border: none;
+    border-top: 1px dashed var(--border);
+    margin: 1.5rem 0;
+  }
+</style>

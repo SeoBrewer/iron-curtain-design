@@ -1,32 +1,59 @@
 ---
-import topSecretStamp from '../assets/stamp-top-secret.png';
-import confidentialStamp from '../assets/stamp-confidential.png';
-import classifiedStamp from '../assets/stamp-classified.png';
-
+/**
+ * Stamp - Classification stamp for documents
+ * Minimal design: simple text with border, themed colors
+ */
 interface Props {
-  variant?: 'top-secret' | 'confidential' | 'classified' | 'approved';
+  variant?: 'classified' | 'confidential' | 'top-secret' | 'active' | 'closed';
   class?: string;
-  rotation?: string;
 }
 
-const { variant = 'confidential', class: className, rotation = '-5deg' } = Astro.props;
+const { variant = 'classified', class: className } = Astro.props;
 
-const stamps = {
-  'top-secret': topSecretStamp,
-  'confidential': confidentialStamp,
-  'classified': classifiedStamp,
+const labels: Record<string, string> = {
+  'classified': 'CLASSIFIED',
+  'confidential': 'CONFIDENTIAL', 
+  'top-secret': 'TOP SECRET',
+  'active': 'ACTIVE',
+  'closed': 'CLOSED'
 };
 
-const stamp = stamps[variant as keyof typeof stamps];
+const isStatus = variant === 'active' || variant === 'closed';
 ---
 
-<div class={`relative pointer-events-none z-30 ${className}`} style={`transform: rotate(${rotation});`}>
-  {stamp ? (
-    <img src={stamp.src} alt={variant.toUpperCase()} class="w-24 h-auto opacity-90 mix-blend-multiply" />
-  ) : (
-    <!-- Fallback for 'approved' or unknown variants -->
-    <div class="border-4 border-double border-green-700 px-3 py-1 text-green-800 font-stamp text-lg uppercase tracking-wider opacity-80 bg-green-50/50">
-      {variant}
-    </div>
-  )}
-</div>
+<span 
+  class={`stamp ${isStatus ? 'stamp-status' : ''} ${className || ''}`}
+  data-variant={variant}
+>
+  {labels[variant] || variant.toUpperCase()}
+</span>
+
+<style>
+  .stamp {
+    display: inline-block;
+    font-family: 'Special Elite', cursive;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    padding: 0.15em 0.6em;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    transform: rotate(-2deg);
+    opacity: 0.85;
+  }
+  
+  .stamp-status {
+    font-size: 10px;
+    padding: 0.1em 0.4em;
+    transform: none;
+  }
+  
+  .stamp[data-variant="active"] {
+    color: #4a7c4a;
+    border-color: #4a7c4a;
+  }
+  
+  .stamp[data-variant="closed"] {
+    color: var(--fg-dim);
+    border-color: var(--fg-dim);
+  }
+</style>

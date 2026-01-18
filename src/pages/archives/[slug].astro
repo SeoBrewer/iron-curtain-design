@@ -1,5 +1,8 @@
 ---
 import DeskLayout from '../../layouts/DeskLayout.astro';
+import Stamp from '../../components/Stamp.astro';
+import Decoration from '../../components/Decoration.astro';
+import TypewriterText from '../../components/TypewriterText.astro';
 import { dossiers } from '../../data/dossiers';
 
 export function getStaticPaths() {
@@ -27,21 +30,19 @@ const { dossier } = Astro.props;
       </span>
     </div>
     
-    <h1 style="font-size: 1.3rem; margin-bottom: 1.5rem; line-height: 1.4;" class="typewriter ink-text">
+    <h1 style="font-size: 1.3rem; margin-bottom: 1rem; line-height: 1.4;" class="typewriter ink-text">
       {dossier.title}
     </h1>
 
-    <div class="stamp" style="margin-bottom: 1.5rem;">
-      {dossier.status}
+    <Stamp variant={dossier.status === 'ACTIVE' ? 'active' : 'closed'} />
+
+    <Decoration variant="separator" />
+
+    <div style="line-height: 1.85; margin-top: 1.5rem;" class="ink-text">
+      <TypewriterText text={dossier.content} speed={15} />
     </div>
 
-    <hr />
-
-    <div style="white-space: pre-line; line-height: 1.85; margin-top: 1.5rem;" class="ink-text">
-      {dossier.content}
-    </div>
-
-    <hr />
+    <Decoration variant="separator" />
 
     <div style="color: var(--fg-dim); font-size: 12px;" class="typewriter">
       END OF DOCUMENT // CLASSIFICATION LEVEL 5

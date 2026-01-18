@@ -1,39 +1,63 @@
 ---
+/**
+ * InputLine - Form input field with minimal styling
+ * Matches the vintage typewriter aesthetic
+ */
 interface Props {
   label: string;
-  name: string;
-  type?: 'text' | 'password' | 'email' | 'textarea';
   placeholder?: string;
+  type?: 'text' | 'email' | 'password';
   required?: boolean;
+  name?: string;
 }
 
-const { label, name, type = 'text', placeholder = '', required = false } = Astro.props;
+const { label, placeholder = '', type = 'text', required = false, name } = Astro.props;
+const inputName = name || label.toLowerCase().replace(/\s+/g, '_');
 ---
 
-<div class="mb-6 group">
-  <label for={name} class="block font-telex text-sm text-ink-black-faded tracking-widest mb-1 group-hover:text-ink-black-fresh transition-colors">
-    {label}
-  </label>
-  
-  <div class="relative">
-    {type === 'textarea' ? (
-      <textarea
-        id={name}
-        name={name}
-        rows="4"
-        required={required}
-        placeholder={placeholder}
-        class="w-full bg-transparent border-b-2 border-dotted border-ink-black-weak focus:border-ink-blue outline-none font-typewriter text-ink-blue text-lg p-2 transition-all placeholder-black/20 resize-none"
-      ></textarea>
-    ) : (
-      <input
-        type={type}
-        id={name}
-        name={name}
-        required={required}
-        placeholder={placeholder}
-        class="w-full bg-transparent border-b-2 border-dotted border-ink-black-weak focus:border-ink-blue outline-none font-typewriter text-ink-blue text-lg py-1 transition-all placeholder-black/20"
-      />
-    )}
-  </div>
+<div class="input-line">
+  <label class="typewriter">{label}</label>
+  <input 
+    type={type} 
+    name={inputName}
+    placeholder={placeholder}
+    required={required}
+  />
 </div>
+
+<style>
+  .input-line {
+    margin-bottom: 1.5rem;
+  }
+  
+  label {
+    display: block;
+    color: var(--fg-dim);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+  }
+  
+  input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    color: var(--fg-bright);
+    padding: 0.4rem 0;
+    font-family: inherit;
+    font-size: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  
+  input:focus {
+    border-bottom-color: var(--fg);
+  }
+  
+  input::placeholder {
+    color: var(--fg-dim);
+    opacity: 0.6;
+  }
+</style>

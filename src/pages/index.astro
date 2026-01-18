@@ -1,5 +1,7 @@
 ---
 import DeskLayout from '../layouts/DeskLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import DossierCard from '../components/DossierCard.astro';
 import { dossiers } from '../data/dossiers';
 ---
 
@@ -11,11 +13,7 @@ import { dossiers } from '../data/dossiers';
     <h1 style="font-size: 1.4rem; margin: 0;" class="ink-text">Cold War Archives</h1>
   </header>
 
-  <nav style="margin-bottom: 2.5rem; font-size: 14px;">
-    <a href="/">files</a> · 
-    <a href="/about">personnel</a> · 
-    <a href="/report">submit</a>
-  </nav>
+  <Navbar active="files" />
 
   <hr />
 
@@ -24,19 +22,15 @@ import { dossiers } from '../data/dossiers';
       Access granted. Displaying {dossiers.length} declassified documents.
     </p>
 
-    <ul style="list-style: none; padding: 0; margin: 0;">
-      {dossiers.map((dossier) => (
-        <li style="margin-bottom: 1.5rem;">
-          <a href={`/archives/${dossier.slug}`} style="display: block;">
-            <span style="color: var(--fg-bright);" class="typewriter ink-text">{dossier.title}</span>
-            <span style="color: var(--fg-dim); font-size: 12px; margin-left: 0.75rem;">{dossier.date}</span>
-          </a>
-          <p style="color: var(--fg-dim); font-size: 14px; margin: 0.4rem 0 0 0; line-height: 1.6;">
-            {dossier.summary}
-          </p>
-        </li>
-      ))}
-    </ul>
+    {dossiers.map((dossier) => (
+      <DossierCard 
+        title={dossier.title}
+        slug={dossier.slug}
+        date={dossier.date}
+        summary={dossier.summary}
+        status={dossier.status}
+      />
+    ))}
   </main>
 
   <hr />
