@@ -20,12 +20,13 @@ import TypewriterText from '../components/TypewriterText.astro';
       
       <InputLine label="INTELLIGENCE SUMMARY" name="summary" type="textarea" required />
 
-      <div class="mt-8 pt-4 border-t border-black flex justify-end">
+      <div class="mt-8 pt-4 border-t border-black flex justify-end relative">
         <button 
           type="submit" 
-          class="font-stamp text-xl border-2 border-ink-black-fresh px-6 py-2 transform hover:-rotate-1 hover:scale-105 transition-all focus:outline-none focus:ring-2 ring-offset-2 ring-gray-500 uppercase"
+          class="font-handwriting text-2xl bg-yellow-200 text-ink-black-fresh px-6 py-4 shadow-md rotate-2 hover:rotate-0 hover:scale-105 transition-all text-center leading-none paper-shadow"
+          style="clip-path: polygon(0% 0%, 100% 0%, 100% 90%, 95% 100%, 0% 100%);"
         >
-          [ TRANSMIT REPORT ]
+          Submit Intel
         </button>
       </div>
     </form>
@@ -44,8 +45,6 @@ import TypewriterText from '../components/TypewriterText.astro';
 </DeskLayout>
 
 <script>
-  import { audio } from '../utils/audio';
-
   const form = document.getElementById('mission-form');
   const stampContainer = document.getElementById('stamp-container');
   const processing = document.getElementById('processing');
@@ -56,7 +55,6 @@ import TypewriterText from '../components/TypewriterText.astro';
       
       // Simulate Processing
       if (processing) processing.classList.remove('hidden');
-      audio.playTypewriterKey(); // Just a sound for start
 
       setTimeout(() => {
         if (processing) processing.classList.add('hidden');
@@ -65,9 +63,6 @@ import TypewriterText from '../components/TypewriterText.astro';
         if (stampContainer) {
           stampContainer.classList.remove('opacity-0', 'scale-150');
           stampContainer.classList.add('opacity-100', 'scale-100');
-          
-          // Play thud sound
-          audio.playStamp();
         }
       }, 1500);
     });

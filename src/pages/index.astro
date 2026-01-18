@@ -1,56 +1,79 @@
 ---
 import DeskLayout from '../layouts/DeskLayout.astro';
 import Document from '../components/Document.astro';
-import TypewriterText from '../components/TypewriterText.astro';
 import Stamp from '../components/Stamp.astro';
-
-const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' }).replace(/\//g, '.');
+import Decoration from '../components/Decoration.astro';
+import { Image } from 'astro:assets';
+import manilaFolder from '../assets/manila-folder.png';
 ---
 
-<DeskLayout title="Mission Brief // Classified">
-  <!-- Main Briefing Document -->
-  <Document type="aged" class="mt-8 relative max-w-2xl transform rotate-1">
-    <Stamp variant="top-secret" class="-top-4 -right-4 transform rotate-12 opacity-80" />
+<DeskLayout title="CLASSIFIED // Cold War Archives">
+  
+  <!-- THE SCENE: A messy desk with scattered documents -->
+  <div class="relative w-full min-h-screen">
     
-    <div class="border-b-2 border-ink-black-faded mb-8 pb-4 flex justify-between items-end">
-      <div>
-        <h1 class="font-telex text-sm tracking-[0.2em] mb-1">INTELLIGENCE AGENCY</h1>
-        <p class="font-typewriter text-xs">CENTRAL ARCHIVE DIV.</p>
+    <!-- MANILA FOLDER as main navigation element - positioned center-ish -->
+    <a href="/archives" class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] max-w-[90vw] hover:scale-[1.02] transition-transform duration-500 cursor-pointer group">
+      <img src={manilaFolder.src} alt="Case Files" class="w-full drop-shadow-2xl" />
+      <!-- Label on folder -->
+      <div class="absolute top-[45%] left-[30%] transform -rotate-2">
+        <span class="font-handwriting text-2xl text-ink-black-faded">CASE FILES</span>
       </div>
-      <div class="text-right">
-        <p class="font-typewriter text-xs">DOC NO: 847-B</p>
-        <p class="font-typewriter text-xs">DATE: {today}</p>
-      </div>
+    </a>
+
+    <!-- Scattered document 1: TOP LEFT - rotated -->
+    <div class="absolute top-[5%] left-[5%] w-[300px] transform rotate-[-8deg] hover:rotate-[-5deg] hover:scale-105 transition-all duration-300">
+      <Document type="aged" width="w-full">
+        <div class="font-typewriter text-sm">
+          <p class="text-xs text-ink-black-weak mb-2">REF: 7734-A</p>
+          <p class="font-bold mb-2">SURVEILLANCE NOTICE</p>
+          <p class="text-xs leading-relaxed">
+            Subject last seen at checkpoint.<br/>
+            Maintain observation protocol.
+          </p>
+        </div>
+        <Stamp variant="classified" class="absolute -bottom-2 -right-2 transform rotate-12" />
+      </Document>
     </div>
 
-    <TypewriterText as="h2" variant="pica" class="text-center mb-8 uppercase underline decoration-2 underline-offset-4">
-      MISSION BRIEFING
-    </TypewriterText>
-
-    <TypewriterText>
-      AGENT,
-    </TypewriterText>
-
-    <TypewriterText>
-      WELCOME TO THE ARCHIVES. YOUR CLEARANCE HAS BEEN VERIFIED.
-    </TypewriterText>
-
-    <TypewriterText>
-      YOU NOW HAVE ACCESS TO THE INTELLIGENCE DOSSIERS COLLECTED OVER THE LAST DECADE. THESE FILES CONTAIN SENSITIVE INFORMATION REGARDING [REDACTED] OPERATIONS.
-    </TypewriterText>
-
-    <TypewriterText>
-      PROCEED WITH CAUTION. ALL ACTIVITY IS MONITORED.
-    </TypewriterText>
-
-    <div class="mt-12 flex justify-between items-center text-ink-blue">
-      <div class="font-handwriting text-xl transform -rotate-2">
-        Director V.
-      </div>
-      <Stamp variant="approved" color="blue" rotation="-5deg" class="opacity-70 text-sm" />
+    <!-- Scattered document 2: BOTTOM RIGHT - overlapping edge -->
+    <div class="absolute bottom-[10%] right-[3%] w-[280px] transform rotate-[5deg] hover:rotate-[2deg] transition-all duration-300">
+      <Document type="manila" width="w-full">
+        <div class="font-typewriter text-sm">
+          <p class="text-xs text-ink-black-weak mb-2">INTERCEPT LOG</p>
+          <p class="text-xs leading-relaxed">
+            Frequency: 14.2MHz<br/>
+            Time: 0347 hours<br/>
+            Status: <span class="text-ink-red">ACTIVE</span>
+          </p>
+        </div>
+      </Document>
+      <Decoration variant="clip" class="absolute -top-8 right-4" rotation="-15deg" />
     </div>
 
-    <!-- Paper Clip Effect (CSS) -->
-    <div class="absolute -top-3 left-8 w-4 h-12 border-2 border-zinc-400 rounded-full z-20 shadow-sm bg-transparent"></div>
-  </Document>
+    <!-- Scattered document 3: TOP RIGHT corner, partially visible -->
+    <div class="absolute top-[2%] right-[10%] w-[250px] transform rotate-[12deg]">
+      <Document type="fresh" width="w-full">
+        <div class="font-typewriter text-xs">
+          <p class="font-bold text-ink-red mb-1">URGENT</p>
+          <p class="leading-relaxed">
+            Contact lost with Berlin station.<br/>
+            Await further instructions.
+          </p>
+        </div>
+      </Document>
+    </div>
+
+    <!-- Coffee stain on desk -->
+    <Decoration variant="coffee" class="absolute bottom-[30%] left-[15%]" />
+
+    <!-- Instruction note - bottom left -->
+    <div class="absolute bottom-[5%] left-[5%] max-w-[200px] transform rotate-[-3deg]">
+      <div class="bg-yellow-100 p-4 shadow-lg font-handwriting text-lg text-ink-black leading-snug">
+        Click the folder to access case files →
+      </div>
+      <Decoration variant="tape" class="absolute -top-3 left-1/2 transform -translate-x-1/2" rotation="-2deg" />
+    </div>
+
+  </div>
 </DeskLayout>

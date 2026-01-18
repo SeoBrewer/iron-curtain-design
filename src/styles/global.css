@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 /* Font Imports */
-@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&family=Permanent+Marker&family=Rock+Salt&family=Share+Tech+Mono&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&family=Permanent+Marker&family=Caveat:wght@400;700&family=Rock+Salt&family=Share+Tech+Mono&display=swap');
 
 @theme {
   --font-typewriter: "Courier Prime", monospace;
   --font-typewriter-rough: "Special Elite", monospace;
-  --font-handwriting: "Rock Salt", cursive;
+  --font-handwriting: "Caveat", cursive;
   --font-stamp: "Permanent Marker", cursive;
   --font-telex: "Share Tech Mono", monospace;
 
@@ -50,8 +50,46 @@ body {
 }
 
 /* Utility to make things look like paper */
-.paper-shadow {
-  box-shadow: 1px 1px 0 rgba(0,0,0,0.1), 3px 3px 0 rgba(0,0,0,0.1), 5px 5px 5px rgba(0,0,0,0.2);
+@utility paper-shadow {
+  box-shadow:
+    1px 1px 2px rgba(0, 0, 0, 0.3), /* Contact shadow */
+    4px 4px 12px rgba(0, 0, 0, 0.2), /* Ambient occlusion */
+    12px 12px 24px rgba(0, 0, 0, 0.1); /* Cast shadow */
+}
+
+/* 
+  Replaced @utility with standard class for pseudo-element support
+*/
+.shadow-lifted {
+  position: relative;
+}
+
+.shadow-lifted::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  bottom: 12px;
+  left: 10px;
+  width: 90%;
+  height: 50%;
+  background: black;
+  filter: blur(15px);
+  opacity: 0.4;
+  transform: rotate(-2deg);
+}
+
+@utility vignette {
+  background: radial-gradient(circle at 30% 30%, transparent 40%, rgba(0, 0, 0, 0.6) 100%);
+  pointer-events: none;
+}
+
+/*
+  Hyper-realistic Text Rendering
+  Using SVG filter for uneven ink spread
+*/
+.text-ink-real {
+  filter: url(#ink-spread);
+  color: color-mix(in srgb, var(--color-ink-black-fresh) 85%, transparent);
 }
 
 .text-ink-bleed {
@@ -74,8 +112,56 @@ body {
   overflow: hidden;
   border-right: .15em solid orange;
   white-space: nowrap;
-  animation: 
+  animation:
     typing 3.5s steps(40, end),
     blink-caret .75s step-end infinite;
   max-width: fit-content;
+}
+
+@utility perspective-container {
+  perspective: 1200px;
+  perspective-origin: 50% 20%; /* Camera slightly above */
+}
+
+@utility transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+/* Jagged Paper Edges using Clip Path */
+@utility jagged-edge-1 {
+  clip-path: polygon(
+    0% 0%, 100% 1%, 99% 100%, 1% 99%
+  );
+}
+
+@utility jagged-edge-2 {
+  clip-path: polygon(
+    1% 1%, 99% 0%, 100% 98%, 0% 100%
+  );
+}
+
+@utility jagged-edge-3 {
+  clip-path: polygon(
+    0% 2%, 98% 0%, 100% 99%, 2% 100%
+  );
+}
+
+/* Chromatic Aberration Animation */
+@keyframes chromatic-pulse {
+  0% { text-shadow: 1px 0 0 rgba(255,0,0,0.5), -1px 0 0 rgba(0,0,255,0.5); }
+  50% { text-shadow: 2px 0 0 rgba(255,0,0,0.5), -2px 0 0 rgba(0,0,255,0.5); }
+  100% { text-shadow: 1px 0 0 rgba(255,0,0,0.5), -1px 0 0 rgba(0,0,255,0.5); }
+}
+
+@utility chromatic-aberration {
+  animation: chromatic-pulse 4s infinite linear;
+}
+
+/* Lens Distortion/Vignette Upgrade */
+@utility lens-overlay {
+  background: 
+    radial-gradient(circle at center, transparent 50%, rgba(0,0,0,0.4) 100%),
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.05) 3px); /* Scanlines */
+  mix-blend-mode: multiply;
+  pointer-events: none;
 }

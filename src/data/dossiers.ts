@@ -1,90 +1,84 @@
 export const dossiers = [
   {
-    title: 'OPERATION BLACKBRIAR',
+    title: 'OPERATION: BLACKBRIAR [REDACTED]',
     slug: 'operation-blackbriar',
-    date: '1971.10.24',
-    bgType: 'manila',
-    summary: 'Surveillance reports indicate unusual activity in the Eastern sector. Suspected comms intercept station.',
-    content: `
-      SUBJECT: OPERATION BLACKBRIAR
-      REF: SECTOR-7G
-
-      1. OVERVIEW
-      Intelligence gathered from field agents suggests that the target facility has been reactivated. 
-      Encrypted transmissions have been intercepted on frequency 14.2MHz.
-
-      2. OBJECTIVE
-      Infiltrate the facility and secure the cipher logs. 
-      Assets are authorized to use non-lethal force.
-
-      3. RISKS
-      Counter-intelligence presence is high. 
-      Double agents (suspected) within the local police force.
-
-      [REDACTED] has been notified of the potential breach.
-    `,
-    status: 'ACTIVE'
-  },
-  {
-    title: 'PROJECT MK-ULTRA',
-    slug: 'project-mk-ultra',
-    date: '1953.04.13',
+    date: '1971.11.04',
     bgType: 'aged',
-    summary: 'Experimental behavioral engineering program. Files heavily redacted. Proceed with extreme caution.',
+    summary: 'Surveillance logs indicate compromise of Safehouse 4. Asset "TREADSTONE" non-responsive.',
     content: `
-      PROJECT MK-ULTRA // SUBPROJECT 68
+      CLEARANCE: LEVEL 5 // EYES ONLY
+      SUBJECT: ASSET LIQUIDATION ORDER
       
-      EXPERIMENT LOG:
-      Subject 4AB showed signs of [REDACTED] after administration of Compound X.
-      Memory retention has dropped to 40%.
+      1. STATUS REPORT
+      Field agents report total communications blackout from the Berlin station. 
+      Local authorities have secured the perimeter of Safehouse 4.
       
-      RECOMMENDATION:
-      Terminate subproject immediately. Destroy all physical evidence.
+      2. DIRECTIVE
+      Initiate scorched earth protocol immediately. 
+      No sensitive material is to fall into opposition hands.
       
-      Dr. [REDACTED]
-    `,
-    status: 'CLASSIFIED'
-  },
-  {
-    title: 'AGENT 007 PROFILE',
-    slug: 'agent-007',
-    date: '1962.11.05',
-    bgType: 'cardstock',
-    summary: 'Service record for Commander Bond. Mission reports from Jamaica, Istanbul, and Fort Knox attached.',
-    content: `
-      NAME: BOND, JAMES
-      RANK: COMMANDER
-      SERVICE: MI6 // 00 SECTION
-
-      EVALUATION:
-      Agent demonstrates exceptional aptitude for field work but displays reckless disregard for equipment.
-      Psychological profile suggests [REDACTED].
-
-      KNOWN ASSOCIATES:
-      - Felix Leiter (CIA)
-      - Miss Moneypenny (MI6)
-      
-      CURRENT STATUS:
-      On assignment in the Caribbean. Monitoring advised.
+      3. ASSET DISPOSITION
+      [REDACTED] is considered hostile. Terminate on sight.
     `,
     status: 'ACTIVE'
   },
   {
-    title: 'THE CAMBRIDGE FIVE',
-    slug: 'cambridge-five',
-    date: '1963.01.23',
-    bgType: 'onion',
-    summary: 'Investigation into infiltration of British intelligence. Philby confirmed as third man.',
+    title: 'PROJECT MK-ULTRA [Sub-File 22]',
+    slug: 'project-mk-ultra',
+    date: '1968.02.29',
+    bgType: 'aged',
+    summary: 'Experimental psychochemical interrogation results. Subject 89 demonstrates chaotic behavior.',
     content: `
-      INVESTIGATION REPORT #992
+      DEPARTMENT OF SCIENTIFIC INTELLIGENCE
       
-      The ring has been compromised. Philby has defected to Moscow.
-      Damage assessment is underway.
+      EXPERIMENT LOG 993-B
+      DOSAGE: 500mcg LSD-25
       
-      Suspected leak in the Foreign Office confirmed.
-      Immediate rotation of all field ciphers required.
+      OBSERVATION:
+      Subject shows signs of severe dissociation. 
+      Verbal output is incoherent but references "The Pale Horse".
+      
+      CONCLUSION:
+      Reliability of intel extracted under protocol 22 is negligible. 
+      Recommend permanent sedation.
     `,
     status: 'CLOSED'
+  },
+  {
+    title: 'SURVEILLANCE LOG: WIEN',
+    slug: 'surveillance-log-wien',
+    date: '1974.12.05',
+    bgType: 'manila',
+    summary: 'Transcription of audio intercept from Hotel Imperial, Room 304.',
+    content: `
+      INTERCEPT #4922 - 1974.12.05
+      TARGET: DIPLOMAT [REDACTED]
+      
+      [04:00]: Target enters room.
+      [04:15]: Sound of rotary phone dialing.
+      [04:16]: "The package is in the Danube. I repeat, the birds have flown."
+      [04:20]: Click.
+      
+      ANALYSIS:
+      Mole confirmed. Initiate arrest protocol.
+    `,
+    status: 'ACTIVE'
+  },
+  {
+    title: 'CAMBRIDGE FIVE INQUIRY',
+    slug: 'cambridge-five',
+    date: '1963.01.23',
+    bgType: 'cardstock',
+    summary: 'Internal security review regarding defectors Philby, Burgess, and Maclean.',
+    content: `
+      MI5 INTERNAL MEMO
+      
+      It is the opinion of this committee that the infiltration goes deeper than the Foreign Office.
+      Suspect "Fourth Man" remains at large within the establishment.
+      
+      Trust no one. Review all personnel files from Section V.
+    `,
+    status: 'ARCHIVED'
   },
   {
     title: 'CUBAN MISSILE CRISIS',
@@ -95,63 +89,15 @@ export const dossiers = [
     content: `
       TOP SECRET // EYES ONLY
       SUBJECT: PROJECT ANADYR
-
-      1. SUMMARY OF EVIDENCE
-      U-2 Reconnaissance Flight 913 has returned photographic evidence of medium-range ballistic missile sites in Cuba.
       
-      2. THREAT ASSESSMENT
+      1. THREAT ASSESSMENT
       Launch sites are operational within 10 days.
-      Range includes Washington D.C., New York, and major strategic command centers.
+      Range includes Washington D.C., and strategic command centers.
       
-      3. EXECUTIVE ACTION
+      2. EXECUTIVE ACTION
       Quarantine procedures initiated at 1400 hours.
-      DEFCON 2 readiness state recommended.
-      
-      [HANDWRITTEN NOTE]: No firing unless fired upon.
+      DEFCON 2 readiness state.
     `,
-    status: 'ACTIVE'
-  },
-  {
-    title: 'BERLIN WALL',
-    slug: 'berlin-wall',
-    date: '1961.08.13',
-    bgType: 'manila',
-    summary: 'Construction of anti-fascist protection rampart initiated by GDR. Sector crossing points restricted.',
-    content: `
-      SECTOR REPORT: BERLIN
-      
-      0200 HOURS:
-      Vopo units have begun laying barbed wire along the sector border.
-      Subway lines U1 and U2 permanently severed.
-      
-      CHECKPOINT CHARLIE:
-      Standoff developing. Soviet tanks visible at Friedrichstraße.
-      
-      REFUGEE STATUS:
-      Escape attempts increasing. 
-      Shoot-to-kill order rumored to be in effect.
-    `,
-    status: 'PENDING'
-  },
-  {
-    title: 'SPUTNIK 1',
-    slug: 'sputnik-1',
-    date: '1957.10.04',
-    bgType: 'onion',
-    summary: 'First artificial earth satellite launched by USSR. Signal detected on 20.005 and 40.002 MHz.',
-    content: `
-      SIGNAL INTERCEPT #8493
-      FREQUENCY: 20.005 MHz / 40.002 MHz
-      SOURCE: ORBITAL OBJECT
-      
-      ANALYSIS:
-      Telemetry suggests simple pulse carrier wave. 
-      Propaganda victory for Eastern Bloc significant.
-      
-      IMPACT:
-      Project VANGUARD acceleration authorized.
-      NASA charter drafted.
-    `,
-    status: 'ARCHIVED'
+    status: 'CLOSED'
   }
 ];

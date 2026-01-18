@@ -1,21 +1,68 @@
 ---
 import DeskLayout from '../../layouts/DeskLayout.astro';
-import DossierCard from '../../components/DossierCard.astro';
+import Document from '../../components/Document.astro';
 import Stamp from '../../components/Stamp.astro';
+import Decoration from '../../components/Decoration.astro';
 import { dossiers } from '../../data/dossiers';
 ---
 
-<DeskLayout title="Archives // Index">
-  <div class="w-full max-w-6xl relative">
-    <div class="mb-12 border-b-2 border-zinc-700 pb-4 flex justify-between items-end">
-      <h1 class="font-telex text-4xl text-white/80 tracking-widest">ARCHIVES</h1>
-      <Stamp variant="approved" color="blue" class="relative top-4 right-0 transform rotate-12 opacity-50" />
-    </div>
+<DeskLayout title="CASE FILES // Archives">
+  
+  <!-- THE SCENE: Papers scattered across desk, overlapping, chaotic -->
+  <div class="relative w-full min-h-screen">
+    
+    <!-- Back link - torn paper scrap -->
+    <a href="/" class="absolute top-4 left-4 z-50">
+      <div class="bg-yellow-50 px-3 py-1 font-handwriting text-sm shadow-md transform rotate-[-5deg] hover:rotate-0 transition-transform">
+        ← back to desk
+      </div>
+    </a>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 p-4">
-      {dossiers.map((dossier) => (
-        <DossierCard {...dossier} />
-      ))}
-    </div>
+    <!-- Dossier cards scattered across the desk -->
+    {dossiers.map((dossier, index) => {
+      // Calculate semi-random positions based on index
+      const positions = [
+        { top: '8%', left: '5%', rotate: '-6deg' },
+        { top: '5%', left: '55%', rotate: '4deg' },
+        { top: '35%', left: '2%', rotate: '8deg' },
+        { top: '30%', left: '50%', rotate: '-3deg' },
+        { top: '60%', left: '8%', rotate: '-8deg' },
+        { top: '55%', left: '45%', rotate: '6deg' },
+        { top: '80%', left: '20%', rotate: '3deg' },
+      ];
+      const pos = positions[index % positions.length];
+      
+      return (
+        <a 
+          href={`/archives/${dossier.slug}`}
+          class="absolute w-[320px] md:w-[380px] block hover:z-50 hover:scale-105 transition-all duration-300 cursor-pointer group"
+          style={`top: ${pos.top}; left: ${pos.left}; transform: rotate(${pos.rotate});`}
+        >
+          <Document type={dossier.bgType as any} width="w-full">
+            <div class="font-typewriter">
+              <div class="flex justify-between items-start mb-3">
+                <p class="text-xs text-ink-black-weak">{dossier.date}</p>
+                <Stamp variant="confidential" class="w-16" />
+              </div>
+              <h2 class="text-base font-bold mb-2 leading-tight group-hover:text-ink-red transition-colors">
+                {dossier.title}
+              </h2>
+              <p class="text-xs leading-relaxed text-ink-black-faded line-clamp-3">
+                {dossier.summary}
+              </p>
+              <div class="mt-3 pt-2 border-t border-ink-black-weak/20">
+                <span class="text-[10px] text-ink-black-weak">REF: {dossier.slug.toUpperCase()}</span>
+              </div>
+            </div>
+          </Document>
+          <Decoration variant="clip" class="absolute -top-6 left-8 opacity-80" rotation={`${(index * 15) - 20}deg`} />
+        </a>
+      );
+    })}
+
+    <!-- Random decorations scattered -->
+    <Decoration variant="coffee" class="absolute top-[45%] right-[5%]" />
+    <Decoration variant="staple" class="absolute bottom-[20%] left-[40%]" rotation="45deg" />
+
   </div>
 </DeskLayout>

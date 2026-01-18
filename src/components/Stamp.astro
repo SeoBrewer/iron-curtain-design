@@ -1,25 +1,31 @@
 ---
-import { Image } from 'astro:assets';
 import topSecretStamp from '../assets/stamp-top-secret.png';
+import confidentialStamp from '../assets/stamp-confidential.png';
+import classifiedStamp from '../assets/stamp-classified.png';
 
 interface Props {
-  variant?: 'top-secret' | 'confidential' | 'approved';
-  color?: 'red' | 'blue' | 'black';
+  variant?: 'top-secret' | 'confidential' | 'classified' | 'approved';
   class?: string;
   rotation?: string;
 }
 
-const { variant = 'top-secret', color = 'red', class: className, rotation = '-12deg' } = Astro.props;
+const { variant = 'confidential', class: className, rotation = '-5deg' } = Astro.props;
 
-// For now, we rely on the specific top-secret asset for that variant.
-// Others could be CSS based or additional assets.
+const stamps = {
+  'top-secret': topSecretStamp,
+  'confidential': confidentialStamp,
+  'classified': classifiedStamp,
+};
+
+const stamp = stamps[variant as keyof typeof stamps];
 ---
 
-<div class={`absolute pointer-events-none z-20 mix-blend-multiply opacity-90 ${className}`} style={`transform: rotate(${rotation});`}>
-  {variant === 'top-secret' ? (
-    <img src={topSecretStamp.src} alt="TOP SECRET" class="w-48 h-auto" />
+<div class={`relative pointer-events-none z-30 ${className}`} style={`transform: rotate(${rotation});`}>
+  {stamp ? (
+    <img src={stamp.src} alt={variant.toUpperCase()} class="w-24 h-auto opacity-90 mix-blend-multiply" />
   ) : (
-    <div class={`border-4 border-dashed p-2 text-2xl font-stamp uppercase tracking-widest text-${color === 'red' ? 'stamp-red' : 'stamp-blue'}`}>
+    <!-- Fallback for 'approved' or unknown variants -->
+    <div class="border-4 border-double border-green-700 px-3 py-1 text-green-800 font-stamp text-lg uppercase tracking-wider opacity-80 bg-green-50/50">
       {variant}
     </div>
   )}

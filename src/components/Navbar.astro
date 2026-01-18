@@ -9,19 +9,6 @@ const links = [
 const { pathname } = Astro.url;
 ---
 
-<script>
-  import { audio } from '../utils/audio';
-  
-  // Add global listener for standard interactions if simpler
-  const navLinks = document.querySelectorAll('nav a');
-  navLinks.forEach(link => {
-    link.addEventListener('mouseenter', () => {
-      // Very subtle click or just reuse typewriter key for now
-      audio.playTypewriterKey(); 
-    });
-  });
-</script>
-
 <nav class="fixed top-0 left-0 w-full z-50 flex justify-center items-end h-16 pointer-events-none">
   <div class="flex space-x-2 pointer-events-auto transform translate-y-2">
     {links.map((link) => {

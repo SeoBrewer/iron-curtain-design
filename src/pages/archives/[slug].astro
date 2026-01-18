@@ -3,6 +3,7 @@ import DeskLayout from '../../layouts/DeskLayout.astro';
 import Document from '../../components/Document.astro';
 import TypewriterText from '../../components/TypewriterText.astro';
 import Stamp from '../../components/Stamp.astro';
+import Decoration from '../../components/Decoration.astro';
 import { dossiers } from '../../data/dossiers';
 
 export function getStaticPaths() {
@@ -22,6 +23,9 @@ const { dossier } = Astro.props;
     </a>
 
     <Document type={dossier.bgType as any} class="relative min-h-[600px] shadow-2xl skew-y-1">
+       
+       <Decoration variant="tape" class="-top-3 left-1/2 transform -translate-x-1/2" rotation="-2deg" />
+       
        {/* Header */}
        <div class="flex justify-between items-start border-b-2 border-ink-black-weak pb-6 mb-8">
          <div>
